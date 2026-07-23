@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Fonts — Primary: Made Kenflog (serif, brand), Secondary: Roboto */
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-serif: "Made Kenflog", var(--font-playfair), ui-serif, Georgia, serif;
+
+  /* Brand palette (from Unicrore brand guidelines)
+     American Purple #451F55 · Eminence #6B3483 */
+  --color-ink: #241130;
+  --color-muted: #6f6478;
+
+  --color-brand: #6b3483; /* Eminence */
+  --color-brand-600: #58296b;
+  --color-brand-700: #451f55; /* American Purple */
+  --color-accent: #9c5fbb;
+  --color-accent-soft: #c9a4dd;
+
+  --color-hero-from: #5a2a6e;
+  --color-hero-via: #451f55;
+  --color-hero-to: #2c1339;
+
+  --color-lavender-50: #faf7fc;
+  --color-lavender-100: #f2eaf7;
+  --color-lavender-200: #e6d7ee;
+
+  --color-ink-900: #1a0e22;
+  --color-ink-800: #241130;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Brand primary typeface. Made Kenflog is a licensed font — drop the files in
+   public/fonts/ and uncomment to activate. Until then, Playfair Display (loaded
+   via next/font) is used as the serif stand-in.
+@font-face {
+  font-family: "Made Kenflog";
+  src: url("/fonts/MadeKenflog-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
 }
+@font-face {
+  font-family: "Made Kenflog";
+  src: url("/fonts/MadeKenflog-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+*/
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+/* Primary brand gradient (buttons, accents) */
+.btn-brand {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-accent) 0%,
+    var(--color-brand) 55%,
+    var(--color-brand-700) 100%
+  );
+}
+
+.text-gradient-brand {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent) 0%,
+    var(--color-accent-soft) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
