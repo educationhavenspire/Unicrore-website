@@ -98,20 +98,33 @@ export default function Hero() {
 
           <div className="mt-10">
             <a
-              href="https://signup.firstock.in/"
+              href="https://tally.so/r/Ekgell"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-brand inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-brand/40 transition hover:brightness-110"
             >
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              Talk To Us
+             <svg
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+>
+  <path
+    d="M3 17L9 11L13 15L21 7"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+  <path
+    d="M15 7H21V13"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+</svg>
+              Start investing
             </a>
           </div>
         </div>

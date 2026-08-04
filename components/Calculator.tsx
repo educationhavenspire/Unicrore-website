@@ -84,27 +84,27 @@ export default function Calculator() {
 
   return (
     <section id="solutions" className="bg-lavender-50 pb-24">
-      <div data-reveal className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div data-reveal className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="overflow-hidden rounded-3xl border border-lavender-200 bg-white shadow-xl shadow-brand/5">
-          <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="grid lg:grid-cols-[1.2fr_0.8fr]">
             {/* Left: form */}
-            <div className="p-8 sm:p-10">
-              <h3 className="font-serif text-2xl font-semibold text-ink">
+            <div className="p-12 sm:p-16">
+              <h3 className="font-serif text-4xl font-semibold text-ink">
                 All-in-One Investment Calculator
               </h3>
-              <p className="mt-2 text-sm text-muted">
+              <p className="mt-4 text-base text-muted">
                 Plan smarter — estimate returns across SIP, Step-up SIP, Lumpsum
                 and SWP in seconds.
               </p>
 
               {/* Mode tabs */}
-              <div className="mt-6 flex flex-wrap gap-1.5 rounded-2xl bg-lavender-100 p-1.5">
+              <div className="mt-8 flex flex-wrap gap-2 rounded-2xl bg-lavender-100 p-2">
                 {TABS.map((t) => (
                   <button
                     key={t.key}
                     type="button"
                     onClick={() => setMode(t.key)}
-                    className={`flex-1 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                    className={`flex-1 whitespace-nowrap rounded-xl px-5 py-3 text-base font-semibold transition ${
                       mode === t.key
                         ? "btn-brand text-white shadow"
                         : "text-muted hover:text-brand"
@@ -115,6 +115,8 @@ export default function Calculator() {
                 ))}
               </div>
 
+              {/* Sliders container */}
+              <div className="space-y-8 mt-8">
               {/* Amount (monthly / total / corpus) */}
               <Slider
                 label={
@@ -180,6 +182,7 @@ export default function Calculator() {
                 onChange={setYears}
                 suffix="Yr"
               />
+              </div>
             </div>
 
             {/* Right: results */}

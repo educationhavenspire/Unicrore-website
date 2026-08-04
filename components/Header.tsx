@@ -51,12 +51,12 @@ export default function Header() {
               Login
             </a>
             <a
-              href="https://signup.firstock.in/"
+              href="https://signup.firstock.in/?p=usllp"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-brand rounded-full px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition hover:brightness-110"
             >
-              Sign Up
+              Open Demat Account
             </a>
           </div>
 
