@@ -1,6 +1,6 @@
 export default function TrustedBy() {
   return (
-    <section className="bg-white py-16">
+    <section className="bg-white py-8">
       <div data-reveal className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Full "Trusted & Featured In" banner (dark rounded card, heading,
             publication logos and particle-wave corners are all baked into the

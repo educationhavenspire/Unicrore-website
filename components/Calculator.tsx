@@ -83,7 +83,7 @@ export default function Calculator() {
   const headlineLabel = mode === "swp" ? "Final Balance" : "Total Value";
 
   return (
-    <section id="solutions" className="bg-lavender-50 pb-24">
+    <section id="solutions" className="bg-lavender-50 pb-12">
       <div data-reveal className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="overflow-hidden rounded-3xl border border-lavender-200 bg-white shadow-xl shadow-brand/5">
           <div className="grid lg:grid-cols-[1.2fr_0.8fr]">

@@ -9,7 +9,7 @@ const SEGMENTS = [
 
 export default function Products() {
   return (
-    <section className="bg-white py-16 sm:py-20">
+    <section className="bg-white py-12 sm:py-14">
       <div
         data-reveal
         className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2"
