@@ -29,10 +29,13 @@ const TESTIMONIALS = [
 
 export default function Testimonials() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-ink-900 to-ink-800 py-24">
+    <section className="relative overflow-hidden bg-gradient-to-b from-ink-900 to-ink-800 py-20">
       <DotPattern className="pointer-events-none absolute right-0 top-8 h-40 w-56 text-white/[0.06]" />
       <RingBlob className="pointer-events-none absolute -left-16 bottom-0 h-56 w-56 text-brand/20" />
-      <div className="relative mx-auto max-w-4xl px-5 text-center sm:px-8">
+      <div
+        data-reveal
+        className="relative mx-auto max-w-4xl px-5 text-center sm:px-8"
+      >
         <h2 className="font-serif text-3xl font-semibold text-white sm:text-4xl">
           Grow your Client&apos;s Wealth
         </h2>
@@ -44,7 +47,10 @@ export default function Testimonials() {
         </p>
       </div>
 
-      <div className="mx-auto mt-14 grid max-w-6xl gap-6 px-5 sm:px-8 md:grid-cols-3">
+      <div
+        data-reveal
+        className="mx-auto mt-14 grid max-w-6xl gap-6 px-5 sm:px-8 md:grid-cols-3"
+      >
         {TESTIMONIALS.map((t) => (
           <figure
             key={t.name}

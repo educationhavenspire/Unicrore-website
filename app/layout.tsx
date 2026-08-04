@@ -1,6 +1,17 @@
 import type { Metadata } from "next";
 import { Roboto, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
+import ScrollReveal from "@/components/ScrollReveal";
 import "./globals.css";
+
+// Primary typeface (headings) — MADE Kenfolg ("Made Kenflog" in the brand deck).
+// Self-hosted; PERSONAL-USE file — a commercial license is required before launch.
+const kenfolg = localFont({
+  src: "./fonts/MadeKenfolg-Regular.otf",
+  variable: "--font-kenflog",
+  display: "swap",
+  weight: "400 700",
+});
 
 // Secondary typeface (body) — Roboto, per brand guidelines
 const roboto = Roboto({
@@ -10,8 +21,7 @@ const roboto = Roboto({
   display: "swap",
 });
 
-// Stand-in for the primary typeface (Made Kenflog) until the licensed font
-// files are added to public/fonts/ — see globals.css.
+// Serif fallback while/if Kenfolg is unavailable.
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
@@ -32,9 +42,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${roboto.variable} ${playfair.variable} h-full antialiased`}
+      className={`${kenfolg.variable} ${roboto.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-ink font-sans">
+        <ScrollReveal />
         {children}
       </body>
     </html>

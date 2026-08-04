@@ -9,8 +9,11 @@ const SEGMENTS = [
 
 export default function Products() {
   return (
-    <section className="bg-white py-20 sm:py-24">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2">
+    <section className="bg-white py-16 sm:py-20">
+      <div
+        data-reveal
+        className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2"
+      >
         {/* Left copy */}
         <div>
           <p className="text-sm font-semibold uppercase tracking-wider text-brand">
@@ -54,55 +57,13 @@ export default function Products() {
 }
 
 function ProductWheel() {
-  const radius = 138;
   return (
-    <div className="relative mx-auto flex aspect-square w-full max-w-md items-center justify-center">
-      {/* Dashed ring */}
-      <div className="absolute inset-6 rounded-full border-2 border-dashed border-lavender-200" />
-      <div className="absolute inset-16 rounded-full bg-lavender-50" />
-
-      {/* Center */}
-      <div className="relative z-10 flex h-32 w-32 flex-col items-center justify-center rounded-full bg-gradient-to-br from-hero-from via-hero-via to-hero-to text-center shadow-2xl shadow-brand/30">
-        <span className="font-serif text-lg font-semibold text-white">
-          unicrore
-        </span>
-        <span className="mt-1 text-[10px] uppercase tracking-wide text-white/50">
-          One Platform
-        </span>
-      </div>
-
-      {/* Segment nodes */}
-      {SEGMENTS.map((s, i) => {
-        const angle = (i / SEGMENTS.length) * 2 * Math.PI - Math.PI / 2;
-        const x = Math.cos(angle) * radius;
-        const y = Math.sin(angle) * radius;
-        return (
-          <div
-            key={s.label}
-            className="absolute flex flex-col items-center gap-1.5"
-            style={{
-              left: `calc(50% + ${x}px)`,
-              top: `calc(50% + ${y}px)`,
-              transform: "translate(-50%, -50%)",
-            }}
-          >
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-lavender-200 bg-white text-brand shadow-md shadow-brand/10">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path
-                  d={s.icon}
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-            <span className="whitespace-nowrap text-[11px] font-semibold text-ink">
-              {s.label}
-            </span>
-          </div>
-        );
-      })}
+    <div className="mx-auto w-full max-w-md">
+      <img
+        src="/Button - animation.png"
+        alt="Unicrore product wheel illustrating mutual funds, stocks, insurance, bonds, fixed deposits, and NPS"
+        className="mx-auto w-full object-contain"
+      />
     </div>
   );
 }

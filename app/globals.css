@@ -4,7 +4,8 @@
   /* Fonts — Primary: Made Kenflog (serif, brand), Secondary: Roboto */
   --font-sans: var(--font-roboto), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
-  --font-serif: "Made Kenflog", var(--font-playfair), ui-serif, Georgia, serif;
+  --font-serif: var(--font-kenflog), var(--font-playfair), ui-serif, Georgia,
+    serif;
 
   /* Brand palette (from Unicrore brand guidelines)
      American Purple #451F55 · Eminence #6B3483 */
@@ -29,23 +30,6 @@
   --color-ink-800: #241130;
 }
 
-/* Brand primary typeface. Made Kenflog is a licensed font — drop the files in
-   public/fonts/ and uncomment to activate. Until then, Playfair Display (loaded
-   via next/font) is used as the serif stand-in.
-@font-face {
-  font-family: "Made Kenflog";
-  src: url("/fonts/MadeKenflog-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Made Kenflog";
-  src: url("/fonts/MadeKenflog-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-*/
-
 html {
   scroll-behavior: smooth;
 }
@@ -63,6 +47,44 @@ body {
     var(--color-brand) 55%,
     var(--color-brand-700) 100%
   );
+}
+
+/* Site-wide scroll reveal — children fade + rise, with a stagger */
+[data-reveal] > * {
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 0.84, 0.44, 1),
+    transform 0.8s cubic-bezier(0.16, 0.84, 0.44, 1);
+}
+[data-reveal].reveal-pending > * {
+  opacity: 0;
+  transform: translateY(48px) scale(0.98);
+  transition: none; /* hide instantly; only the reveal (below) animates */
+}
+[data-reveal].in > * {
+  opacity: 1;
+  transform: none;
+}
+[data-reveal].in > *:nth-child(2) {
+  transition-delay: 0.09s;
+}
+[data-reveal].in > *:nth-child(3) {
+  transition-delay: 0.18s;
+}
+[data-reveal].in > *:nth-child(4) {
+  transition-delay: 0.27s;
+}
+[data-reveal].in > *:nth-child(5) {
+  transition-delay: 0.36s;
+}
+[data-reveal].in > *:nth-child(n + 6) {
+  transition-delay: 0.45s;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 .text-gradient-brand {

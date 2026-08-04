@@ -20,7 +20,7 @@ const STATS = [
 
 export default function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden bg-ink-900">
+    <section id="home" className="relative min-h-screen overflow-hidden bg-ink-900">
       {/* Background video — the mood-setting highlight. Anchored full-width
           along the bottom at its natural aspect (like the source framing), so
           the wave spans the full width low in the hero with dark space above. */}
@@ -37,14 +37,14 @@ export default function Hero() {
         playsInline
         aria-hidden="true"
       >
-        <source src="/hero-bg.webm" type="video/webm" />
+        {/* <source src="/hero-bg.webm" type="video/webm" /> */}
         <source src="/hero-bg.mp4" type="video/mp4" />
       </video>
 
       {/* Blend overlays: dark at the top (header + heading), fading to reveal the
           wave low in the hero; a soft left wash keeps the text legible. */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink-900 via-ink-900/45 to-transparent" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-900/55 via-ink-900/10 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink-900 via-ink-900/15 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-900/45 via-transparent to-transparent" />
 
       <Header />
 
@@ -84,7 +84,7 @@ export default function Hero() {
                     </svg>
                   </span>
                   <div>
-                    <div className="font-serif text-xl font-semibold text-white">
+                    <div className="text-xl font-bold text-white">
                       {s.value}
                     </div>
                     <div className="text-xs font-medium text-white/55">

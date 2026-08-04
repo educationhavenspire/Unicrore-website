@@ -1,107 +1,166 @@
 import Logo from "./Logo";
-import { DotPattern } from "./Decor";
+import GhostWordmark from "./GhostWordmark";
 
-const COLUMNS = [
+const LINK_COLUMNS = [
   {
     title: "Company",
-    links: ["About Us", "Our Solutions", "Careers", "Partner With Us", "Blog"],
-  },
-  {
-    title: "Quick Links",
-    links: ["Mutual Funds", "Stocks", "Insurance", "Calculator", "Pricing"],
-  },
-  {
-    title: "Legal",
     links: [
-      "Privacy Policy",
-      "Terms & Conditions",
-      "Refund Policy",
-      "Disclaimer",
+      "About Us",
+      "Products",
+      "Pricing",
+      "Company Profile",
+      "Become a Partner",
       "Contact Us",
+    ],
+  },
+  {
+    title: "Offerings",
+    links: [
+      "Mutual Funds",
+      "Stocks & ETFs",
+      "Fixed Deposits & Bonds",
+      "Insurance",
+      "PMS & AIF",
+      "Partner Platform",
+    ],
+  },
+  {
+    title: "Support",
+    links: [
+      "Account Opening",
+      "Fund Transfer",
+      "List of Charges",
+      "Downloads",
+      "Support Portal",
+      "Raise a Ticket",
+    ],
+  },
+  {
+    title: "Utilities",
+    links: [
+      "Investment Calculator",
+      "SIP Calculator",
+      "Portfolio Checkup",
+      "Notice Board",
+      "Holiday Calendar",
+      "Resources",
     ],
   },
 ];
 
+const POLICY_LINKS = [
+  "Terms & Conditions",
+  "Policies & Procedures",
+  "Investor Grievance",
+  "Privacy Policy",
+  "Disclosure",
+  "Investor Charter",
+  "Investor Education",
+  "Risk Disclosure",
+  "Account Closure",
+  "Complaint Resolution",
+  "Rights and Obligations",
+  "Inactive Account Policy",
+  "Investor Do’s and Don’ts",
+];
+
 const SOCIALS = [
   {
-    name: "Instagram",
-    path: "M3 3h18v18H3zM12 8a4 4 0 100 8 4 4 0 000-8zM17.5 6.5h.01",
+    label: "LinkedIn",
+    path: "M5.2 7.8H1.6V22h3.6V7.8ZM3.4 1.8A2.1 2.1 0 1 0 3.4 6a2.1 2.1 0 0 0 0-4.2ZM22.4 13.9c0-4.3-2.3-6.3-5.3-6.3-2.4 0-3.5 1.3-4.1 2.2v-2H9.4V22H13v-7c0-1.8.3-3.6 2.6-3.6 2.3 0 2.3 2.1 2.3 3.7V22h3.6l.9-8.1Z",
   },
-  { name: "Facebook", path: "M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z" },
-  { name: "Twitter", path: "M22 5c-.8.4-1.6.6-2.5.8A4 4 0 0021 4a8 8 0 01-2.5 1A4 4 0 0012 8v1A9 9 0 013 5s-4 9 5 13a9 9 0 01-6 2c9 5 20 0 20-12v-.5A6 6 0 0022 5z" },
   {
-    name: "LinkedIn",
-    path: "M4 4h4v16H4zM6 2a2 2 0 100 4 2 2 0 000-4zM12 8h4v2a4 4 0 014-2c3 0 4 2 4 5v7h-4v-6c0-1.5-.5-2.5-2-2.5S16 12.5 16 14v6h-4z",
+    label: "Instagram",
+    path: "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm10.5 1.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",
+  },
+  {
+    label: "X",
+    path: "M18.2 2H22l-8.3 9.5L23.5 22h-7.7l-6-7.9L2.9 22H-.9l8.9-10.2L-1.4 2h7.9l5.4 7.1L18.2 2Zm-1.3 18h2.1L5.3 3.9H3L16.9 20Z",
+  },
+  {
+    label: "YouTube",
+    path: "M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.7V8.3l6.3 3.7-6.3 3.7Z",
   },
 ];
 
+const DOWNLOAD_GRADIENT =
+  "radial-gradient(circle at 85% -20%, rgba(150,125,204,0.55), transparent 42%), linear-gradient(135deg, #451f55, #291332)";
+
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-br from-hero-via to-ink-900 text-white">
-      <DotPattern className="pointer-events-none absolute right-6 top-10 h-32 w-48 text-white/[0.05]" />
-
-      {/* Wave decoration */}
-      <svg
-        className="pointer-events-none absolute bottom-0 left-0 h-40 w-full opacity-30"
-        viewBox="0 0 1200 200"
-        fill="none"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        {Array.from({ length: 5 }).map((_, i) => (
-          <path
-            key={i}
-            d={`M0 ${140 + i * 12} C 300 ${90 + i * 12}, 900 ${
-              190 + i * 6
-            }, 1200 ${120 + i * 12}`}
-            stroke="#a875f0"
-            strokeWidth="1"
-            opacity={0.4 - i * 0.06}
-          />
-        ))}
-      </svg>
-
-      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          {/* Brand */}
-          <div>
-            <Logo variant="light" />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/55">
-              Everything you need to grow your mutual fund distribution business —
-              tech, products, research, learning, and full support.
+    <div className="bg-white px-2.5 pt-10 sm:px-4">
+      <footer className="relative mx-auto max-w-[1440px] overflow-hidden rounded-t-[26px] bg-[#f3f0eb] px-6 pb-12 pt-12 text-[#12131a] shadow-[0_22px_70px_rgba(34,22,37,0.08)] sm:rounded-t-[38px] sm:px-14 sm:pt-16 lg:px-24 lg:pt-20">
+        {/* Brand + app download */}
+        <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
+          <div className="max-w-[570px]">
+            <Logo variant="dark" className="mb-6" />
+            <p className="mb-6 max-w-[540px] text-[17px] leading-relaxed tracking-[-0.15px] text-[#505362]">
+              Make better financial decisions and grow your money. Track
+              investments, access research and manage your wealth journey—all in
+              one place.
             </p>
-            <div className="mt-6 flex gap-3">
+            <nav aria-label="Social media" className="flex items-center gap-2.5">
               {SOCIALS.map((s) => (
                 <a
-                  key={s.name}
+                  key={s.label}
                   href="#"
-                  aria-label={s.name}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition hover:bg-brand hover:text-white"
+                  aria-label={s.label}
+                  className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#12131a] text-white transition hover:-translate-y-0.5 hover:bg-[#451f55]"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d={s.path}
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+                    <path d={s.path} />
                   </svg>
                 </a>
               ))}
-            </div>
+            </nav>
           </div>
 
-          {/* Link columns */}
-          {COLUMNS.map((col) => (
+          <aside
+            className="flex w-full flex-col gap-6 rounded-[20px] p-7 text-white sm:flex-row sm:items-center sm:justify-between lg:w-[430px]"
+            style={{ background: DOWNLOAD_GRADIENT }}
+          >
+            <div className="max-w-[220px]">
+              <h2 className="mb-2.5 text-[18px] font-bold tracking-[-0.2px]">
+                Download the App now
+              </h2>
+              <p className="text-[11px] leading-[1.55] text-white/80">
+                Invest, track portfolios, access learning, and manage client
+                journeys through the Unicrore ecosystem.
+              </p>
+            </div>
+            <div className="grid gap-2.5 sm:min-w-[128px]">
+              <StoreBadge
+                small="Download on the"
+                big="App Store"
+                path="M16.7 12.9c0-2.5 2.1-3.8 2.2-3.8a4.7 4.7 0 0 0-3.7-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9A4.9 4.9 0 0 0 3.8 9.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.4-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5a11.1 11.1 0 0 0 1.4-2.9 4.4 4.4 0 0 1-2.9-4Zm-2.5-7.5A4.5 4.5 0 0 0 15.3 2a4.6 4.6 0 0 0-3 1.6 4.3 4.3 0 0 0-1.1 3.2 3.8 3.8 0 0 0 3-1.4Z"
+              />
+              <StoreBadge
+                small="GET IT ON"
+                big="Google Play"
+                path="M3.3 2.2 14.7 12 3.3 21.8a2.3 2.3 0 0 1-.8-1.8V4c0-.7.3-1.3.8-1.8Zm12.8 8.6L5.5 1.7c.4-.1.8 0 1.2.2l12.5 7.2-3.1 1.7Zm3.1 4.1L6.7 22.1c-.4.2-.8.3-1.2.2l10.6-9.1 3.1 1.7Zm1.2-.7-3-2.2 3-2.2c1 .6 1 1.8 0 2.4Z"
+              />
+            </div>
+          </aside>
+        </div>
+
+        <Divider className="my-12" />
+
+        {/* Link columns */}
+        <nav
+          aria-label="Footer navigation"
+          className="grid grid-cols-2 gap-x-12 gap-y-11 lg:grid-cols-4 lg:gap-x-[74px]"
+        >
+          {LINK_COLUMNS.map((col) => (
             <div key={col.title}>
-              <h4 className="text-sm font-semibold text-white">{col.title}</h4>
-              <ul className="mt-4 space-y-3">
+              <h3 className="mb-5 text-[15px] font-bold tracking-[-0.1px] text-[#12131a]">
+                {col.title}
+              </h3>
+              <ul className="grid gap-3.5">
                 {col.links.map((l) => (
                   <li key={l}>
                     <a
                       href="#"
-                      className="text-sm text-white/55 transition hover:text-white"
+                      className="text-[13px] leading-tight text-[#505362] transition hover:text-[#5d2a73]"
                     >
                       {l}
                     </a>
@@ -110,48 +169,177 @@ export default function Footer() {
               </ul>
             </div>
           ))}
+        </nav>
+
+        <Divider className="my-12" />
+
+        <div className="mb-6 flex justify-start text-[11px] text-[#747783] lg:justify-end">
+          © 2026 [Company Legal Name]. All rights reserved.
         </div>
 
-        {/* App download */}
-        <div className="mt-12 flex flex-col items-start gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="text-sm font-semibold text-white">
-              Download Unicrore App
-            </div>
-            <div className="mt-3 flex gap-3">
-              <StoreBadge store="Google Play" />
-              <StoreBadge store="App Store" />
-            </div>
-          </div>
-        </div>
+        {/* Compliance — replace bracketed placeholders with approved legal text */}
+        <article className="relative z-10 max-w-[1230px] space-y-5">
+          <LegalSection heading="[Company Legal Name]">
+            <ul className="list-disc space-y-1 pl-5 text-[10.5px] leading-[1.65] text-[#252732]">
+              <li>[Registered office address]</li>
+              <li>[Exchange and regulator registration details]</li>
+              <li>[Depository participant and mutual-fund distribution details]</li>
+            </ul>
+            <p className="text-[10.5px] leading-[1.65] text-[#252732]">
+              For complaints relating to securities broking, depository services
+              or investment distribution, contact the designated grievance
+              channels listed in the approved legal disclosures.
+            </p>
+          </LegalSection>
 
-        {/* Bottom bar */}
-        <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © 2025 Unicrore Technologies Pvt. Ltd. All rights reserved.
-          </p>
-          <p>
-            Mutual fund investments are subject to market risks. Read all
-            scheme-related documents carefully.
-          </p>
-        </div>
-      </div>
-    </footer>
+          <LegalSection heading="Attention Investors:">
+            <ul className="list-disc space-y-1 pl-5 text-[10.5px] leading-[1.65] text-[#252732]">
+              <li>
+                Ensure that pay-outs of funds and securities are received within
+                the applicable regulatory timeline.
+              </li>
+              <li>
+                Review permissions carefully before authorising any power of
+                attorney or digital mandate.
+              </li>
+              <li>
+                Verify contract notes, account statements, portfolio reports and
+                depository communications regularly.
+              </li>
+              <li>
+                Never share passwords, PINs, OTPs or account credentials with any
+                person.
+              </li>
+              <li>
+                Report discrepancies promptly through the official support and
+                grievance channels.
+              </li>
+            </ul>
+          </LegalSection>
+
+          <LegalSection heading="Dear Investor,">
+            <p className="text-[10.5px] leading-[1.65] text-[#252732]">
+              When applying for an issue or investment product, use only approved
+              payment routes. Funds for unsuccessful applications remain subject
+              to the terms of the relevant issuer, exchange, intermediary and
+              banking system. The company does not provide guaranteed returns or
+              assured investment outcomes.
+            </p>
+          </LegalSection>
+
+          <LegalSection heading="Important:">
+            <p className="text-[10.5px] leading-[1.65] text-[#252732]">
+              Securities, mutual funds, insurance, deposits, bonds and
+              alternative investment products carry different risk profiles. Read
+              all scheme, product, offer and risk documents carefully before
+              investing. Update your email address and mobile number with the
+              relevant intermediary and verify consolidated account statements
+              regularly.
+            </p>
+          </LegalSection>
+
+          <LegalSection heading="Disclaimer:">
+            <p className="text-[10.5px] leading-[1.65] text-[#252732]">
+              Market-linked investments are subject to market risks. Past
+              performance is not indicative of future results. Product
+              availability, charges, regulations and taxation may change.
+              Information displayed on this website is for general informational
+              purposes and should not be treated as an assurance, personalised
+              recommendation or substitute for professional advice.
+            </p>
+          </LegalSection>
+
+          <LegalSection heading="Investor Alert:">
+            <p className="text-[10.5px] leading-[1.65] text-[#252732]">
+              Pay money only into officially designated bank accounts displayed
+              through approved company, exchange or depository channels. The
+              company will not ask users to transfer funds to personal accounts
+              or disclose authentication credentials.
+            </p>
+          </LegalSection>
+        </article>
+
+        <Divider className="mb-7 mt-14" />
+
+        {/* Policy links */}
+        <nav
+          aria-label="Policies and regulatory links"
+          className="relative z-20 mx-auto flex max-w-[1210px] flex-wrap justify-start gap-x-7 gap-y-3 pb-28 sm:pb-[300px] lg:justify-center"
+        >
+          {POLICY_LINKS.map((p) => (
+            <a
+              key={p}
+              href="#"
+              className="text-[11px] leading-[1.45] text-[#505362] transition hover:text-[#5d2a73]"
+            >
+              {p}
+            </a>
+          ))}
+        </nav>
+
+        {/* Ghost wordmark watermark with cursor-following spotlight reveal */}
+        <GhostWordmark />
+      </footer>
+
+      {/* Back to top */}
+      <a
+        href="#home"
+        aria-label="Back to top"
+        className="fixed bottom-4 right-4 z-40 inline-flex h-[42px] w-[42px] items-center justify-center rounded-full bg-[#12131a] text-white shadow-[0_10px_30px_rgba(18,19,26,0.2)] transition hover:bg-[#451f55]"
+      >
+        <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+          <path d="m12 7.4 6.6 6.6-1.4 1.4-5.2-5.2-5.2 5.2L5.4 14 12 7.4Z" />
+        </svg>
+      </a>
+    </div>
   );
 }
 
-function StoreBadge({ store }: { store: string }) {
+function Divider({ className = "" }: { className?: string }) {
+  return <div className={`h-px w-full bg-[#d8d3cc] ${className}`} />;
+}
+
+function LegalSection({
+  heading,
+  children,
+}: {
+  heading: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section>
+      <h4 className="mb-1.5 text-[12px] font-bold leading-[1.45] text-[#12131a]">
+        {heading}
+      </h4>
+      <div className="space-y-2">{children}</div>
+    </section>
+  );
+}
+
+function StoreBadge({
+  small,
+  big,
+  path,
+}: {
+  small: string;
+  big: string;
+  path: string;
+}) {
   return (
     <a
       href="#"
-      className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 transition hover:bg-white/10"
+      className="flex min-h-[39px] items-center gap-2 rounded-lg border border-white/25 bg-[#090a0f] px-3 py-1.5 text-white transition hover:border-white/40"
     >
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="text-white">
-        <path d="M3 3l14 9-14 9V3z" opacity="0.9" />
+      <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 fill-current">
+        <path d={path} />
       </svg>
-      <span className="leading-tight">
-        <span className="block text-[9px] text-white/50">Get it on</span>
-        <span className="block text-xs font-semibold text-white">{store}</span>
+      <span className="block leading-none">
+        <span className="block text-[6px] leading-[1.05] opacity-75">
+          {small}
+        </span>
+        <span className="mt-0.5 block text-[11px] font-semibold leading-none">
+          {big}
+        </span>
       </span>
     </a>
   );

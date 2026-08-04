@@ -20,9 +20,9 @@ const TABS: { key: Mode; label: string }[] = [
 function amountRange(mode: Mode) {
   const monthly = mode === "sip" || mode === "stepup";
   return {
-    min: monthly ? 500 : 50000,
+    min: 1000,
     max: monthly ? 200000 : 50000000,
-    step: monthly ? 500 : 50000,
+    step: monthly ? 500 : 1000,
   };
 }
 
@@ -84,7 +84,7 @@ export default function Calculator() {
 
   return (
     <section id="solutions" className="bg-lavender-50 pb-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div data-reveal className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="overflow-hidden rounded-3xl border border-lavender-200 bg-white shadow-xl shadow-brand/5">
           <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
             {/* Left: form */}
@@ -124,24 +124,24 @@ export default function Calculator() {
                       ? "Total Investment / Corpus (₹)"
                       : "Total Investment (₹)"
                 }
-                display={formatINR(amount)}
                 min={amountRange(mode).min}
                 max={amountRange(mode).max}
                 step={amountRange(mode).step}
                 value={amount}
                 onChange={monthlyMode ? setMonthly : setCorpus}
+                money
               />
 
               {/* Step-up % (Step-up SIP only) */}
               {mode === "stepup" && (
                 <Slider
                   label="Annual Step-up"
-                  display={`${stepUp}%`}
                   min={0}
                   max={25}
                   step={1}
                   value={stepUp}
                   onChange={setStepUp}
+                  suffix="%"
                 />
               )}
 
@@ -149,35 +149,36 @@ export default function Calculator() {
               {mode === "swp" && (
                 <Slider
                   label="Monthly Withdrawal (₹)"
-                  display={formatINR(withdrawal)}
                   min={1000}
                   max={500000}
                   step={1000}
                   value={withdrawal}
                   onChange={setWithdrawal}
+                  money
                 />
               )}
 
               {/* Rate */}
               <Slider
                 label="Expected Return Rate (p.a.)"
-                display={`${rate}%`}
                 min={1}
                 max={30}
                 step={0.5}
                 value={rate}
                 onChange={setRate}
+                suffix="%"
+                decimal
               />
 
               {/* Time period */}
               <Slider
                 label="Time Period (Years)"
-                display={`${years} Yr`}
                 min={1}
                 max={40}
                 step={1}
                 value={years}
                 onChange={setYears}
+                suffix="Yr"
               />
             </div>
 
@@ -187,7 +188,7 @@ export default function Calculator() {
                 Results
               </div>
               <div className="mt-1 text-xs text-white/50">{headlineLabel}</div>
-              <div className="mt-1 font-serif text-4xl font-bold sm:text-[2.6rem]">
+              <div className="mt-1 text-4xl font-bold sm:text-[2.6rem]">
                 {formatINR(result.headline)}
               </div>
 
@@ -273,36 +274,83 @@ export default function Calculator() {
 
 function Slider({
   label,
-  display,
   min,
   max,
   step,
   value,
   onChange,
+  money,
+  suffix,
+  decimal,
 }: {
   label: string;
-  display: string;
   min: number;
   max: number;
   step: number;
   value: number;
   onChange: (v: number) => void;
+  money?: boolean;
+  suffix?: string;
+  decimal?: boolean;
 }) {
+  // While the field is focused, `editing` holds the raw typed string so partial
+  // values (empty, "1.", below-min) don't get fought by the controlled value.
+  const [editing, setEditing] = useState<string | null>(null);
+  const display =
+    editing ?? (money ? value.toLocaleString("en-IN") : String(value));
+
+  const handleType = (raw: string) => {
+    const clean = raw.replace(decimal ? /[^0-9.]/g : /[^0-9]/g, "");
+    setEditing(clean);
+    if (clean === "" || clean === ".") return;
+    const n = Number(clean);
+    if (!Number.isNaN(n)) onChange(Math.min(n, max)); // cap at max; min on blur
+  };
+
+  const commit = () => {
+    const n = Number((editing ?? "").replace(/[^0-9.]/g, ""));
+    onChange(
+      editing === "" || Number.isNaN(n)
+        ? min
+        : Math.min(Math.max(n, min), max),
+    );
+    setEditing(null);
+  };
+
   return (
     <div className="mt-6">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <label className="text-sm font-medium text-ink">{label}</label>
-        <span className="rounded-lg bg-lavender-100 px-3 py-1 text-sm font-semibold text-brand">
-          {display}
-        </span>
+        <div className="flex items-center gap-1 rounded-lg bg-lavender-100 px-2.5 py-1 ring-1 ring-transparent transition focus-within:bg-white focus-within:ring-brand/40">
+          {money && <span className="text-sm font-semibold text-brand">₹</span>}
+          <input
+            type="text"
+            inputMode={decimal ? "decimal" : "numeric"}
+            value={display}
+            aria-label={label}
+            onChange={(e) => handleType(e.target.value)}
+            onBlur={commit}
+            onFocus={(e) => e.currentTarget.select()}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") e.currentTarget.blur();
+            }}
+            className="w-20 bg-transparent text-right text-sm font-semibold text-brand outline-none"
+          />
+          {suffix && (
+            <span className="text-sm font-semibold text-brand">{suffix}</span>
+          )}
+        </div>
       </div>
       <input
         type="range"
         min={min}
         max={max}
         step={step}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
+        value={Math.min(Math.max(value, min), max)}
+        onChange={(e) => {
+          onChange(Number(e.target.value));
+          setEditing(null);
+        }}
         className="mt-3 w-full accent-brand"
       />
     </div>

@@ -41,10 +41,13 @@ const CARDS = [
 
 export default function Community() {
   return (
-    <section className="relative overflow-hidden bg-lavender-50 py-20 sm:py-24">
+    <section className="relative overflow-hidden bg-lavender-50 py-16 sm:py-20">
       <Blob className="pointer-events-none absolute -right-20 -top-16 h-64 w-64 text-lavender-200/60" />
       <DotPattern className="pointer-events-none absolute bottom-6 left-4 h-32 w-40 text-brand/10" />
-      <div className="relative mx-auto max-w-3xl px-5 text-center sm:px-8">
+      <div
+        data-reveal
+        className="relative mx-auto max-w-3xl px-5 text-center sm:px-8"
+      >
         <p className="text-sm font-semibold uppercase tracking-wider text-brand">
           Join Unicrore Community
         </p>
@@ -64,7 +67,7 @@ export default function Community() {
               >
                 {c.icon}
               </div>
-              <div className="mt-5 font-serif text-4xl font-bold text-ink">
+              <div className="mt-5 text-4xl font-bold text-ink">
                 {c.value}
               </div>
               <div className="mt-1 text-sm font-medium text-muted">
