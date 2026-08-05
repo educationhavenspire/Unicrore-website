@@ -42,8 +42,14 @@ const CARDS = [
 export default function Community() {
   return (
     <section className="relative overflow-hidden bg-lavender-50 py-16 sm:py-20">
-      <Blob className="pointer-events-none absolute -right-20 -top-16 h-64 w-64 text-lavender-200/60" />
-      <DotPattern className="pointer-events-none absolute bottom-6 left-4 h-32 w-40 text-brand/10" />
+      <Blob
+        data-parallax="0.08"
+        className="pointer-events-none absolute -right-20 -top-16 h-64 w-64 text-lavender-200/60"
+      />
+      <DotPattern
+        data-parallax="-0.06"
+        className="pointer-events-none absolute bottom-6 left-4 h-32 w-40 text-brand/10"
+      />
       <div
         data-reveal
         className="relative mx-auto max-w-3xl px-5 text-center sm:px-8"

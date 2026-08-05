@@ -83,28 +83,28 @@ export default function Calculator() {
   const headlineLabel = mode === "swp" ? "Final Balance" : "Total Value";
 
   return (
-    <section id="solutions" className="bg-lavender-50 pb-12">
+    <section id="solutions" className="bg-lavender-50 pb-6">
       <div data-reveal className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="overflow-hidden rounded-3xl border border-lavender-200 bg-white shadow-xl shadow-brand/5">
           <div className="grid lg:grid-cols-[1.2fr_0.8fr]">
             {/* Left: form */}
-            <div className="p-12 sm:p-16">
-              <h3 className="font-serif text-4xl font-semibold text-ink">
+            <div className="p-6 sm:p-10 lg:p-16">
+              <h3 className="font-serif text-2xl font-semibold text-ink sm:text-3xl lg:text-4xl">
                 All-in-One Investment Calculator
               </h3>
-              <p className="mt-4 text-base text-muted">
+              <p className="mt-3 text-sm text-muted sm:mt-4 sm:text-base">
                 Plan smarter — estimate returns across SIP, Step-up SIP, Lumpsum
                 and SWP in seconds.
               </p>
 
               {/* Mode tabs */}
-              <div className="mt-8 flex flex-wrap gap-2 rounded-2xl bg-lavender-100 p-2">
+              <div className="mt-6 grid grid-cols-2 gap-1.5 rounded-2xl bg-lavender-100 p-1.5 sm:mt-8 sm:flex sm:flex-wrap sm:gap-2 sm:p-2">
                 {TABS.map((t) => (
                   <button
                     key={t.key}
                     type="button"
                     onClick={() => setMode(t.key)}
-                    className={`flex-1 whitespace-nowrap rounded-xl px-5 py-3 text-base font-semibold transition ${
+                    className={`whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-semibold transition sm:flex-1 sm:px-5 sm:py-3 sm:text-base ${
                       mode === t.key
                         ? "btn-brand text-white shadow"
                         : "text-muted hover:text-brand"
@@ -116,7 +116,7 @@ export default function Calculator() {
               </div>
 
               {/* Sliders container */}
-              <div className="space-y-8 mt-8">
+              <div className="mt-6 space-y-6 sm:mt-8 sm:space-y-8">
               {/* Amount (monthly / total / corpus) */}
               <Slider
                 label={
@@ -186,16 +186,16 @@ export default function Calculator() {
             </div>
 
             {/* Right: results */}
-            <div className="flex flex-col justify-center bg-gradient-to-br from-hero-from via-hero-via to-hero-to p-8 text-white sm:p-10">
+            <div className="flex flex-col justify-center bg-gradient-to-br from-hero-from via-hero-via to-hero-to p-6 text-white sm:p-8 lg:p-10">
               <div className="text-sm font-medium uppercase tracking-wider text-white/60">
                 Results
               </div>
               <div className="mt-1 text-xs text-white/50">{headlineLabel}</div>
-              <div className="mt-1 text-4xl font-bold sm:text-[2.6rem]">
+              <div className="mt-1 text-3xl font-bold sm:text-4xl lg:text-[2.6rem]">
                 {formatINR(result.headline)}
               </div>
 
-              <div className="mt-8 space-y-4">
+              <div className="mt-6 space-y-4 sm:mt-8">
                 {mode === "swp" ? (
                   <>
                     <ResultRow

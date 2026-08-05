@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Roboto, Playfair_Display } from "next/font/google";
 import localFont from "next/font/local";
 import ScrollReveal from "@/components/ScrollReveal";
+import Parallax from "@/components/Parallax";
 import "./globals.css";
 
 // Primary typeface (headings) — MADE Kenfolg ("Made Kenflog" in the brand deck).
@@ -46,6 +47,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-white text-ink font-sans">
         <ScrollReveal />
+        <Parallax />
         {children}
       </body>
     </html>

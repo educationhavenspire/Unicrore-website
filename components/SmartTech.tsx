@@ -1,6 +1,6 @@
 export default function SmartTech() {
   return (
-    <section id="about" className="bg-white py-12 sm:py-14">
+    <section id="about" className="bg-white py-10 sm:py-12">
       <div
         data-reveal
         className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2"

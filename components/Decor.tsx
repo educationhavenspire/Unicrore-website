@@ -4,16 +4,17 @@
  * All render in currentColor so callers control tint + opacity.
  */
 
-type DivProps = { className?: string };
+type DivProps = React.SVGProps<SVGSVGElement>;
 
 /** Tiled dot + ring pattern (the "Patterns" swatch from the guidelines). */
-export function DotPattern({ className = "" }: DivProps) {
+export function DotPattern({ className = "", ...rest }: DivProps) {
   return (
     <svg
       className={className}
       aria-hidden="true"
       fill="none"
       preserveAspectRatio="xMidYMid slice"
+      {...rest}
     >
       <defs>
         <pattern
@@ -46,13 +47,14 @@ export function DotPattern({ className = "" }: DivProps) {
 }
 
 /** Organic blob cluster (the fluid shapes from the brand collateral). */
-export function Blob({ className = "" }: DivProps) {
+export function Blob({ className = "", ...rest }: DivProps) {
   return (
     <svg
       className={className}
       viewBox="0 0 200 200"
       fill="currentColor"
       aria-hidden="true"
+      {...rest}
     >
       <path d="M52 21c19-11 46-9 63 6s24 41 15 62-33 34-56 33-45-15-53-36-1-46 15-59c5-3 11-4 16-6Z" />
     </svg>
@@ -60,13 +62,14 @@ export function Blob({ className = "" }: DivProps) {
 }
 
 /** A single ring-blob (donut) shape used as a lighter accent. */
-export function RingBlob({ className = "" }: DivProps) {
+export function RingBlob({ className = "", ...rest }: DivProps) {
   return (
     <svg
       className={className}
       viewBox="0 0 200 200"
       fill="currentColor"
       aria-hidden="true"
+      {...rest}
     >
       <path
         fillRule="evenodd"

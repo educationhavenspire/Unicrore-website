@@ -30,8 +30,14 @@ const TESTIMONIALS = [
 export default function Testimonials() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-ink-900 to-ink-800 py-20">
-      <DotPattern className="pointer-events-none absolute right-0 top-8 h-40 w-56 text-white/[0.06]" />
-      <RingBlob className="pointer-events-none absolute -left-16 bottom-0 h-56 w-56 text-brand/20" />
+      <DotPattern
+        data-parallax="0.06"
+        className="pointer-events-none absolute right-0 top-8 h-40 w-56 text-white/[0.06]"
+      />
+      <RingBlob
+        data-parallax="-0.08"
+        className="pointer-events-none absolute -left-16 bottom-0 h-56 w-56 text-brand/20"
+      />
       <div
         data-reveal
         className="relative mx-auto max-w-4xl px-5 text-center sm:px-8"

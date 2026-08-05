@@ -3,9 +3,18 @@ import { Blob, DotPattern } from "./Decor";
 export default function CTA() {
   return (
     <section id="signup" className="relative overflow-hidden bg-white py-20">
-      <Blob className="pointer-events-none absolute -left-24 top-10 h-72 w-72 text-lavender-100" />
-      <Blob className="pointer-events-none absolute -right-20 bottom-4 h-64 w-64 rotate-45 text-lavender-100" />
-      <DotPattern className="pointer-events-none absolute right-8 top-10 hidden h-28 w-40 text-brand/10 md:block" />
+      <Blob
+        data-parallax="0.07"
+        className="pointer-events-none absolute -left-24 top-10 h-72 w-72 text-lavender-100"
+      />
+      <Blob
+        data-parallax="-0.09"
+        className="pointer-events-none absolute -right-20 bottom-4 h-64 w-64 rotate-45 text-lavender-100"
+      />
+      <DotPattern
+        data-parallax="0.05"
+        className="pointer-events-none absolute right-8 top-10 hidden h-28 w-40 text-brand/10 md:block"
+      />
       <div
         data-reveal
         className="relative mx-auto max-w-3xl px-5 text-center sm:px-8"
