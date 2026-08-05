@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const SEGMENTS = [
   { label: "Mutual Funds", icon: "M4 18V9m5 9V5m5 13v-7m5 7V8" },
   { label: "Stocks", icon: "M3 17l6-6 4 4 7-8" },
@@ -59,10 +61,13 @@ export default function Products() {
 function ProductWheel() {
   return (
     <div className="mx-auto w-full max-w-md">
-      <img
+      <Image
         src="/Button - animation.png"
         alt="Unicrore product wheel illustrating mutual funds, stocks, insurance, bonds, fixed deposits, and NPS"
-        className="mx-auto w-full object-contain"
+        width={1000}
+        height={1010}
+        sizes="(min-width: 1024px) 448px, 100vw"
+        className="mx-auto h-auto w-full object-contain"
       />
     </div>
   );

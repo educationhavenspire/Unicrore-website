@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function SmartTech() {
   return (
     <section id="about" className="bg-white py-10 sm:py-12">
@@ -37,10 +39,13 @@ export default function SmartTech() {
 function WorkspaceIllustration() {
   return (
 <div className="mx-auto w-full max-w-md">
-      <img
+      <Image
         src="/board.png"
         alt="Unicrore product wheel illustrating mutual funds, stocks, insurance, bonds, fixed deposits, and NPS"
-        className="mx-auto w-full object-contain"
+        width={1024}
+        height={1024}
+        sizes="(min-width: 1024px) 448px, 100vw"
+        className="mx-auto h-auto w-full object-contain"
       />
     </div>
   );

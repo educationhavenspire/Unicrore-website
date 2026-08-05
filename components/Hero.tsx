@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Header from "./Header";
 import { Blob, RingBlob, DotPattern } from "./Decor";
 import AnimatedStat from "./AnimatedStat";
@@ -169,11 +170,14 @@ export default function Hero() {
             Hidden on mobile — it was designed to sit over the wide wave crop,
             which mobile no longer shows, so it just adds clutter there. */}
         <div className="relative hidden sm:block">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src="/hero-scene.png"
             alt="Unicrore platform shown on phone and tablet with AI advice, learning and rewards"
-            className="mx-auto w-full max-w-[500px] object-contain lg:ml-auto lg:mr-0"
+            width={1276}
+            height={1233}
+            priority
+            sizes="(min-width: 1024px) 500px, 50vw"
+            className="mx-auto h-auto w-full max-w-[500px] object-contain lg:ml-auto lg:mr-0"
             style={{ filter: "drop-shadow(0 24px 50px rgba(0,0,0,0.45))" }}
           />
         </div>

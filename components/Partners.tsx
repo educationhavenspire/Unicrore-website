@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const FEATURES = [
   {
     tag: "Research, Operations and Marketing support",
@@ -34,11 +36,13 @@ export default function Partners() {
               className="flex flex-col rounded-3xl border border-lavender-200 bg-lavender-50 p-6 sm:p-8"
             >
               {/* Illustration */}
-              <div className="mx-auto w-full mb-4">
-                <img
+              <div className="relative mx-auto mb-4 h-48 w-full">
+                <Image
                   src={f.image}
                   alt={f.title}
-                  className="mx-auto w-full h-48 object-contain"
+                  fill
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="object-contain"
                 />
               </div>
 

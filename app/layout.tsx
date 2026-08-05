@@ -33,6 +33,19 @@ export const metadata: Metadata = {
   title: "Unicrore — Transforming Mutual Fund Distribution with Advanced Tech",
   description:
     "Everything you need to grow your MFD business — advanced tech, product research, learning, marketing and full support — so you can focus on your clients.",
+  icons: {
+    // SVG first for browsers that support it; PNG fallbacks are what
+    // crawlers (Google Search included) and older clients actually rely on.
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({
