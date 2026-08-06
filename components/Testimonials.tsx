@@ -3,9 +3,9 @@ import { DotPattern, RingBlob } from "./Decor";
 const TESTIMONIALS = [
   {
     quote:
-      "Unicrore's tech gave my practice a serious edge. Onboarding clients and tracking their portfolios now takes minutes, not days.",
+      "Unicrore's tech gave my practice a serious edge. Onboarding associates and tracking their portfolios now takes minutes, not days.",
     name: "Rahul Verma",
-    role: "MFD Partner, Pune",
+    role: "Distribution Partner, Pune",
     initials: "RV",
     featured: false,
   },
@@ -29,7 +29,10 @@ const TESTIMONIALS = [
 
 export default function Testimonials() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-ink-900 to-ink-800 py-20">
+    <section
+      data-header-theme="dark"
+      className="relative overflow-hidden bg-gradient-to-b from-ink-900 to-ink-800 py-20"
+    >
       <DotPattern
         data-parallax="0.06"
         className="pointer-events-none absolute right-0 top-8 h-40 w-56 text-white/[0.06]"
@@ -43,12 +46,12 @@ export default function Testimonials() {
         className="relative mx-auto max-w-4xl px-5 text-center sm:px-8"
       >
         <h2 className="font-serif text-3xl font-semibold text-white sm:text-4xl">
-          Grow your Client&apos;s Wealth
+          Grow your Associate&apos;s Wealth
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/60">
           We&apos;re a team of seasoned experts with the singular goal of helping
           you build a scalable, future-ready distribution business. Here&apos;s
-          what some of India&apos;s leading MFDs, IFAs, and financial advisors
+          what some of India&apos;s leading distributors, IFAs, and financial advisors
           have to say about building with us.
         </p>
       </div>

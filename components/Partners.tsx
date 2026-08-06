@@ -8,9 +8,9 @@ const FEATURES = [
     image: "/Container.png",
   },
   {
-    tag: "App for your clients",
+    tag: "App for your associates",
     title: "Instant Tracking & Updates",
-    body: "Your clients get access to a seamless, designed investment app to track their portfolios. That means, there are no more late-night calls asking you — Hey, is my portfolio up or down today?",
+    body: "Your associates get access to a seamless, designed investment app to track their portfolios. That means, there are no more late-night calls asking you — Hey, is my portfolio up or down today?",
     image: "/unicore-partnership.png",
   },
   {
@@ -23,7 +23,7 @@ const FEATURES = [
 
 export default function Partners() {
   return (
-    <section className="bg-white py-16 sm:py-20">
+    <section data-header-theme="light" className="bg-white py-16 sm:py-20">
       <div data-reveal className="mx-auto max-w-6xl px-5 sm:px-8">
         <h2 className="text-center font-serif text-3xl font-semibold text-ink sm:text-4xl">
           Our partners are our foremost priority

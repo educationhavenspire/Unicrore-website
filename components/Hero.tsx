@@ -2,6 +2,8 @@ import Image from "next/image";
 import Header from "./Header";
 import { Blob, RingBlob, DotPattern } from "./Decor";
 import AnimatedStat from "./AnimatedStat";
+import TrustedBy from "./TrustedBy";
+import { heroChecklist } from "@/content/product-page";
 
 const STATS: {
   value: number;
@@ -33,7 +35,11 @@ const STATS: {
 
 export default function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden bg-ink-900 lg:min-h-screen">
+    <section
+      id="home"
+      data-header-theme="dark"
+      className="relative overflow-hidden bg-ink-900 lg:min-h-screen"
+    >
       {/* Mobile background — a static brand-gradient wash with soft blob
           accents, standing in for the wave video. The video's wide crop
           only reads correctly on bigger screens, so phones get this instead. */}
@@ -52,53 +58,94 @@ export default function Hero() {
         />
       </div>
 
-      {/* Background video — the mood-setting highlight. Anchored full-width
-          along the bottom at its natural aspect (like the source framing), so
-          the wave spans the full width low in the hero with dark space above.
-          Desktop/tablet only — on mobile it would need to zoom into a tiny
-          unrecognizable sliver of the wave, so phones get the gradient above. */}
-      <video
-        className="pointer-events-none absolute inset-x-0 bottom-0 hidden w-full min-w-[1100px] left-1/2 -translate-x-1/2 sm:block"
-        style={{
-          maskImage: "linear-gradient(to bottom, transparent, #000 15%)",
-          WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 15%)",
-        }}
-        poster="/hero-poster.jpg"
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
-      >
-        {/* <source src="/hero-bg.webm" type="video/webm" /> */}
-        <source src="/hero-bg.mp4" type="video/mp4" />
-      </video>
+      {/* Fixed-height stage for the video + blend overlays, pinned to the
+          top of the section rather than stretching with it. The hero's
+          actual content can run taller than one screen (the checklist panel
+          pushes it well past lg:min-h-screen) — without this, the video's
+          bottom-0 anchor would drag the wave down with it, leaving a big
+          gap of flat background above it instead of sitting under the copy. */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-screen">
+        {/* Background video — the mood-setting highlight. Anchored full-width
+            along the bottom at its natural aspect (like the source framing), so
+            the wave spans the full width low in the hero with dark space above.
+            Desktop/tablet only — on mobile it would need to zoom into a tiny
+            unrecognizable sliver of the wave, so phones get the gradient above. */}
+        <video
+          className="absolute inset-x-0 bottom-0 hidden w-full min-w-[1100px] left-1/2 -translate-x-1/2 sm:block"
+          style={{
+            maskImage:
+              "linear-gradient(to bottom, transparent, #000 15%, #000 82%, transparent)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent, #000 15%, #000 82%, transparent)",
+          }}
+          poster="/hero-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+        >
+          {/* <source src="/hero-bg.webm" type="video/webm" /> */}
+          <source src="/hero-bg.mp4" type="video/mp4" />
+        </video>
 
-      {/* Blend overlays: dark at the top (header + heading), fading to reveal the
-          wave low in the hero; a soft left wash keeps the text legible. */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink-900 via-ink-900/15 to-transparent" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-900/45 via-transparent to-transparent" />
+        {/* Blend overlays: dark at the top (header + heading), fading to reveal the
+            wave low in the hero; a soft left wash keeps the text legible. */}
+        <div className="absolute inset-0 bg-gradient-to-b from-ink-900 via-ink-900/15 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink-900/45 via-transparent to-transparent" />
+      </div>
 
       <Header />
 
-      <div className="relative z-20 mx-auto grid max-w-7xl items-center gap-8 px-5 pb-14 pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:grid-cols-2 lg:gap-12 lg:pb-28 lg:pt-40">
+      <div className="relative z-20 mx-auto grid max-w-7xl items-center gap-8 px-5 pb-10 pt-16 sm:px-8 sm:pb-14 sm:pt-20 lg:grid-cols-2 lg:gap-12 lg:pb-16 lg:pt-24">
         {/* Left: copy */}
         <div>
           <h1 className="font-serif text-[2.1rem] font-semibold leading-[1.15] text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.1]">
-            Transforming
+            Curated.
             <br />
-            Mutual Fund Distribution
+            Simple.
             <br />
-            with <span className="text-gradient-brand">Advanced Tech</span>
+            <span className="text-gradient-brand">Done.</span>
           </h1>
-          <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/70 sm:mt-6 sm:text-base">
-            Everything you need to grow your MFD business — advanced tech,
-            product research, learning, marketing and full support — so you can
-            focus on your clients.
-          </p>
+          <div className="mt-4 max-w-xl rounded-2xl border border-white/10 border-l-4 border-l-accent bg-ink-900/60 p-5 backdrop-blur-sm sm:mt-5 sm:p-6">
+            <p className="text-xs font-bold uppercase tracking-[0.08em] text-accent-soft">
+              {heroChecklist.eyebrow}
+            </p>
+            <h2 className="mt-2 font-serif text-xl font-semibold leading-tight text-white sm:text-2xl">
+              {heroChecklist.heading}
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-white/70">
+              {heroChecklist.body}
+            </p>
+            <ul className="mt-4 grid grid-cols-1 gap-x-5 gap-y-1.5 sm:grid-cols-2">
+              {heroChecklist.items.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-2 text-sm text-white/85"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    className="shrink-0 text-accent-soft"
+                  >
+                    <path
+                      d="M5 12l4 4 10-10"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* Stats with dividers */}
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-5 sm:mt-9 sm:gap-y-6">
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-6 sm:gap-y-5">
             {STATS.map((s, i) => (
               <div key={s.label} className="flex items-center gap-6">
                 {i > 0 && (
@@ -133,12 +180,12 @@ export default function Hero() {
             ))}
           </div>
 
-          <div className="mt-8 sm:mt-10">
+          <div className="mt-5 sm:mt-6">
             <a
               href="https://tally.so/r/Ekgell"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-brand inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-xl shadow-brand/40 transition hover:brightness-110 sm:px-7 sm:py-3.5"
+              className="btn-cta inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-700 sm:px-7 sm:py-3.5"
             >
              <svg
   width="17"
@@ -182,6 +229,8 @@ export default function Hero() {
           />
         </div>
       </div>
+
+      <TrustedBy />
     </section>
   );
 }

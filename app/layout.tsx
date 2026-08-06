@@ -32,7 +32,7 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   title: "Unicrore — Transforming Mutual Fund Distribution with Advanced Tech",
   description:
-    "Everything you need to grow your MFD business — advanced tech, product research, learning, marketing and full support — so you can focus on your clients.",
+    "Everything you need to grow your distribution business — advanced tech, product research, learning, marketing and full support — so you can focus on your associates.",
   icons: {
     // SVG first for browsers that support it; PNG fallbacks are what
     // crawlers (Google Search included) and older clients actually rely on.

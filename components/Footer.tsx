@@ -5,80 +5,66 @@ const LINK_COLUMNS = [
   {
     title: "Company",
     links: [
-      "About Us",
-      "Products",
-      "Pricing",
-      "Company Profile",
-      "Become a Partner",
-      "Contact Us",
-    ],
-  },
-  {
-    title: "Offerings",
-    links: [
-      "Mutual Funds",
-      "Stocks & ETFs",
-      "Fixed Deposits & Bonds",
-      "Insurance",
-      "PMS & AIF",
-      "Partner Platform",
+      { label: "About Us", href: "/about-us" },
+      { label: "Company Profile", href: "/company-profile" },
+      { label: "Become a Partner", href: "/become-a-partner" },
+      { label: "Contact Us", href: "/contact-us" },
     ],
   },
   {
     title: "Support",
     links: [
-      "Account Opening",
-      "Fund Transfer",
-      "List of Charges",
-      "Downloads",
-      "Support Portal",
-      "Raise a Ticket",
+      { label: "Account Opening", href: "/account-opening" },
+      { label: "Fund Transfer", href: "/fund-transfer" },
+      { label: "Downloads", href: "/downloads" },
     ],
   },
   {
     title: "Utilities",
     links: [
-      "Investment Calculator",
-      "SIP Calculator",
-      "Portfolio Checkup",
-      "Notice Board",
-      "Holiday Calendar",
-      "Resources",
+      { label: "Investment Calculator", href: "/#solutions" },
+      { label: "SIP Calculator", href: "/#solutions" },
+      { label: "Portfolio Checkup", href: "/portfolio-checkup" },
+      { label: "Notice Board", href: "/notice-board" },
+      { label: "Holiday Calendar", href: "/holiday-calendar" },
+      { label: "Resources", href: "/resources" },
     ],
   },
 ];
 
+// SEBI SCORES is the real government grievance portal, not an on-site page —
+// it links out directly rather than through /policies/[slug].
 const POLICY_LINKS = [
-  "Terms & Conditions",
-  "Policies & Procedures",
-  "Investor Grievance",
-  "Privacy Policy",
-  "Disclosure",
-  "Investor Charter",
-  "Investor Education",
-  "Risk Disclosure",
-  "Account Closure",
-  "Complaint Resolution",
-  "Rights and Obligations",
-  "Inactive Account Policy",
-  "Investor Do’s and Don’ts",
+  { label: "Terms & Conditions", href: "/policies/terms-and-conditions" },
+  { label: "Policies & Procedures", href: "/policies/policies-and-procedures" },
+  { label: "Investor Grievance", href: "/policies/investor-grievance" },
+  { label: "Privacy Policy", href: "/policies/privacy-policy" },
+  { label: "Disclosure", href: "/policies/disclosure" },
+  { label: "Investor Charter", href: "/policies/investor-charter" },
+  { label: "SEBI SCORES", href: "https://scores.gov.in", external: true },
+  { label: "Investor Education", href: "/policies/investor-education" },
+  { label: "Risk Disclosure", href: "/policies/risk-disclosure" },
+  { label: "Account Closure", href: "/policies/account-closure" },
+  { label: "Complaint Resolution", href: "/policies/complaint-resolution" },
+  { label: "Rights and Obligations", href: "/policies/rights-and-obligations" },
+  { label: "Inactive Account Policy", href: "/policies/inactive-account-policy" },
+  { label: "Investor Do’s and Don’ts", href: "/policies/investor-dos-and-donts" },
 ];
 
 const SOCIALS = [
   {
     label: "LinkedIn",
+    href: "https://www.linkedin.com/company/unicrore/",
     path: "M5.2 7.8H1.6V22h3.6V7.8ZM3.4 1.8A2.1 2.1 0 1 0 3.4 6a2.1 2.1 0 0 0 0-4.2ZM22.4 13.9c0-4.3-2.3-6.3-5.3-6.3-2.4 0-3.5 1.3-4.1 2.2v-2H9.4V22H13v-7c0-1.8.3-3.6 2.6-3.6 2.3 0 2.3 2.1 2.3 3.7V22h3.6l.9-8.1Z",
   },
   {
     label: "Instagram",
+    href: "https://www.instagram.com/unicrore/",
     path: "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm10.5 1.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",
   },
   {
-    label: "X",
-    path: "M18.2 2H22l-8.3 9.5L23.5 22h-7.7l-6-7.9L2.9 22H-.9l8.9-10.2L-1.4 2h7.9l5.4 7.1L18.2 2Zm-1.3 18h2.1L5.3 3.9H3L16.9 20Z",
-  },
-  {
     label: "YouTube",
+    href: "https://www.youtube.com/@unicrore",
     path: "M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.7V8.3l6.3 3.7-6.3 3.7Z",
   },
 ];
@@ -88,8 +74,11 @@ const DOWNLOAD_GRADIENT =
 
 export default function Footer() {
   return (
-    <div className="bg-white px-2.5 pt-10 sm:px-4">
-      <footer className="relative mx-auto max-w-[1440px] overflow-hidden rounded-t-[26px] bg-[#f3f0eb] px-6 pb-12 pt-12 text-[#12131a] shadow-[0_22px_70px_rgba(34,22,37,0.08)] sm:rounded-t-[38px] sm:px-14 sm:pt-16 lg:px-24 lg:pt-20">
+    <div data-header-theme="light" className="bg-white px-2.5 pt-10 sm:px-4">
+      <footer
+        id="footer"
+        className="relative mx-auto max-w-[1440px] overflow-hidden rounded-t-[26px] bg-[#f3f0eb] px-6 pb-12 pt-12 text-[#12131a] shadow-[0_22px_70px_rgba(34,22,37,0.08)] sm:rounded-t-[38px] sm:px-14 sm:pt-16 lg:px-24 lg:pt-20"
+      >
         {/* Brand + app download */}
         <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
           <div className="max-w-[570px]">
@@ -103,7 +92,9 @@ export default function Footer() {
               {SOCIALS.map((s) => (
                 <a
                   key={s.label}
-                  href="#"
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={s.label}
                   className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#12131a] text-white transition hover:-translate-y-0.5 hover:bg-[#451f55]"
                 >
@@ -124,7 +115,7 @@ export default function Footer() {
                 Download the App now
               </h2>
               <p className="text-[11px] leading-[1.55] text-white/80">
-                Invest, track portfolios, access learning, and manage client
+                Invest, track portfolios, access learning, and manage associate
                 journeys through the Unicrore ecosystem.
               </p>
             </div>
@@ -132,11 +123,13 @@ export default function Footer() {
               <StoreBadge
                 small="Download on the"
                 big="App Store"
+                href="https://apps.apple.com/in/app/firstock-trade-invest/id6746480444"
                 path="M16.7 12.9c0-2.5 2.1-3.8 2.2-3.8a4.7 4.7 0 0 0-3.7-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9A4.9 4.9 0 0 0 3.8 9.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.4-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5a11.1 11.1 0 0 0 1.4-2.9 4.4 4.4 0 0 1-2.9-4Zm-2.5-7.5A4.5 4.5 0 0 0 15.3 2a4.6 4.6 0 0 0-3 1.6 4.3 4.3 0 0 0-1.1 3.2 3.8 3.8 0 0 0 3-1.4Z"
               />
               <StoreBadge
                 small="GET IT ON"
                 big="Google Play"
+                href="https://play.google.com/store/apps/details?id=com.noren.firstock&hl=en_IN"
                 path="M3.3 2.2 14.7 12 3.3 21.8a2.3 2.3 0 0 1-.8-1.8V4c0-.7.3-1.3.8-1.8Zm12.8 8.6L5.5 1.7c.4-.1.8 0 1.2.2l12.5 7.2-3.1 1.7Zm3.1 4.1L6.7 22.1c-.4.2-.8.3-1.2.2l10.6-9.1 3.1 1.7Zm1.2-.7-3-2.2 3-2.2c1 .6 1 1.8 0 2.4Z"
               />
             </div>
@@ -148,7 +141,7 @@ export default function Footer() {
         {/* Link columns */}
         <nav
           aria-label="Footer navigation"
-          className="grid grid-cols-2 gap-x-12 gap-y-11 lg:grid-cols-4 lg:gap-x-[74px]"
+          className="grid grid-cols-2 gap-x-12 gap-y-11 lg:grid-cols-3 lg:gap-x-[74px]"
         >
           {LINK_COLUMNS.map((col) => (
             <div key={col.title}>
@@ -157,12 +150,12 @@ export default function Footer() {
               </h3>
               <ul className="grid gap-3.5">
                 {col.links.map((l) => (
-                  <li key={l}>
+                  <li key={l.label}>
                     <a
-                      href="#"
+                      href={l.href}
                       className="text-[13px] leading-tight text-[#505362] transition hover:text-[#5d2a73]"
                     >
-                      {l}
+                      {l.label}
                     </a>
                   </li>
                 ))}
@@ -174,21 +167,30 @@ export default function Footer() {
         <Divider className="my-12" />
 
         <div className="mb-6 flex justify-start text-[11px] text-[#747783] lg:justify-end">
-          © 2026 [Company Legal Name]. All rights reserved.
+          © 2026 Unicrore. All rights reserved.
         </div>
 
-        {/* Compliance — replace bracketed placeholders with approved legal text */}
         <article className="relative z-10 max-w-[1230px] space-y-5">
-          <LegalSection heading="[Company Legal Name]">
-            <ul className="list-disc space-y-1 pl-5 text-[10.5px] leading-[1.65] text-[#252732]">
-              <li>[Registered office address]</li>
-              <li>[Exchange and regulator registration details]</li>
-              <li>[Depository participant and mutual-fund distribution details]</li>
-            </ul>
+          <LegalSection heading="Unicrore">
             <p className="text-[10.5px] leading-[1.65] text-[#252732]">
-              For complaints relating to securities broking, depository services
-              or investment distribution, contact the designated grievance
-              channels listed in the approved legal disclosures.
+              9/483, Opposite Infopark, Smart City Short Road, Edachira,
+              Kakkanad, Kochi, Kerala 682030
+            </p>
+            <p className="text-[10.5px] leading-[1.65] text-[#252732]">
+              NSE Authorised Person — AP292600013 <br />
+              SEBI Registration — INZ000260334
+            </p>
+            <p className="text-[10.5px] leading-[1.65] text-[#252732]">
+              Demat Services: Firstock Broking Pvt Ltd
+              <br />
+              No 350, 1st Floor, 36th A Cross 7th Main Rd 5th Block Jayanagar,
+              Bengaluru, KA 560041.
+            </p>
+            <p className="text-[10.5px] leading-[1.65] text-[#252732]">
+              CDSL: Depository services – SEBI Registration No.: IN-DP-67-2015
+            </p>
+            <p className="text-[10.5px] leading-[1.65] text-[#252732]">
+              Mutual Fund ARN: 132812.
             </p>
           </LegalSection>
 
@@ -229,7 +231,7 @@ export default function Footer() {
 
           <LegalSection heading="Important:">
             <p className="text-[10.5px] leading-[1.65] text-[#252732]">
-              Securities, mutual funds, insurance, deposits, bonds and
+              Securities, insurance, deposits, bonds and
               alternative investment products carry different risk profiles. Read
               all scheme, product, offer and risk documents carefully before
               investing. Update your email address and mobile number with the
@@ -268,11 +270,13 @@ export default function Footer() {
         >
           {POLICY_LINKS.map((p) => (
             <a
-              key={p}
-              href="#"
+              key={p.label}
+              href={p.href}
+              target={p.external ? "_blank" : undefined}
+              rel={p.external ? "noopener noreferrer" : undefined}
               className="text-[11px] leading-[1.45] text-[#505362] transition hover:text-[#5d2a73]"
             >
-              {p}
+              {p.label}
             </a>
           ))}
         </nav>
@@ -283,7 +287,7 @@ export default function Footer() {
 
       {/* Back to top */}
       <a
-        href="#home"
+        href="#"
         aria-label="Back to top"
         className="fixed bottom-4 right-4 z-40 inline-flex h-[42px] w-[42px] items-center justify-center rounded-full bg-[#12131a] text-white shadow-[0_10px_30px_rgba(18,19,26,0.2)] transition hover:bg-[#451f55]"
       >
@@ -319,15 +323,19 @@ function LegalSection({
 function StoreBadge({
   small,
   big,
+  href,
   path,
 }: {
   small: string;
   big: string;
+  href: string;
   path: string;
 }) {
   return (
     <a
-      href="#"
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
       className="flex min-h-[39px] items-center gap-2 rounded-lg border border-white/25 bg-[#090a0f] px-3 py-1.5 text-white transition hover:border-white/40"
     >
       <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 fill-current">

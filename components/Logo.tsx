@@ -1,7 +1,9 @@
 type LogoProps = {
   className?: string;
-  /** "light" for dark backgrounds (white), "dark" for light backgrounds */
-  variant?: "light" | "dark";
+  /** "light" for dark backgrounds (white), "dark" for light backgrounds (ink),
+   *  "brand" for light backgrounds where the wordmark itself should read
+   *  as brand purple (e.g. the floating header over light sections). */
+  variant?: "light" | "dark" | "brand";
 };
 
 /**
@@ -9,7 +11,12 @@ type LogoProps = {
  * wordmark. Mark pattern (■ = filled, □ = ring):  ■ □ / □ □ / ■ ■
  */
 export default function Logo({ className = "", variant = "light" }: LogoProps) {
-  const color = variant === "light" ? "text-white" : "text-ink";
+  const color =
+    variant === "light"
+      ? "text-white"
+      : variant === "brand"
+        ? "text-brand-700"
+        : "text-ink";
   return (
     <span className={`inline-flex items-center gap-2.5 ${color} ${className}`}>
       <BrailleMark className="h-7 w-auto shrink-0" />

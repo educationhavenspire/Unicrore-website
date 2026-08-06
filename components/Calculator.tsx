@@ -83,7 +83,7 @@ export default function Calculator() {
   const headlineLabel = mode === "swp" ? "Final Balance" : "Total Value";
 
   return (
-    <section id="solutions" className="bg-lavender-50 pb-6">
+    <section id="solutions" data-header-theme="light" className="bg-lavender-50 pb-6">
       <div data-reveal className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="overflow-hidden rounded-3xl border border-lavender-200 bg-white shadow-xl shadow-brand/5">
           <div className="grid lg:grid-cols-[1.2fr_0.8fr]">
@@ -264,14 +264,38 @@ export default function Calculator() {
                   />
                 </svg>
                 The calculated figures are indicative estimates based on the
-                inputs above and do not guarantee future performance. Mutual
-                fund investments are subject to market risks.
+                inputs above and do not guarantee future performance.
+                Investments are subject to market risks.
               </p>
             </div>
+          </div>
+
+          {/* WhatsApp CTA strip */}
+          <div className="flex flex-col items-center justify-between gap-4 border-t border-lavender-200 bg-lavender-50 px-6 py-6 sm:flex-row sm:px-10 sm:py-7 lg:px-16">
+            <p className="text-center font-serif text-lg font-semibold text-ink sm:text-left sm:text-xl">
+              DM us for a free portfolio health check
+            </p>
+            <a
+              href="https://wa.me/919524433702?text=Hi%2C%20I%27d%20like%20a%20free%20portfolio%20health%20check."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-brand inline-flex shrink-0 items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition hover:brightness-110"
+            >
+              <WhatsAppIcon />
+              Get my free check
+            </a>
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function WhatsAppIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.01 2C6.48 2 2 6.48 2 12.01c0 1.87.5 3.63 1.44 5.17L2 22l4.94-1.4a9.96 9.96 0 0 0 5.07 1.39h.01c5.52 0 10-4.48 10-10.01C22.02 6.48 17.54 2 12.01 2Zm5.87 14.26c-.25.7-1.24 1.29-2.02 1.45-.55.11-1.26.2-3.65-.79-2.98-1.24-4.9-4.28-5.05-4.48-.15-.2-1.2-1.6-1.2-3.05 0-1.45.75-2.16 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.19.01.43-.07.67.52.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.75 1.25 1.62 2.03 1.12 1 2.05 1.32 2.35 1.47.3.15.48.13.65-.08.17-.2.72-.85.92-1.14.2-.3.4-.24.67-.15.28.1 1.77.85 2.07 1 .3.15.5.23.58.35.07.13.07.75-.18 1.45Z" />
+    </svg>
   );
 }
 

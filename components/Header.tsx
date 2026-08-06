@@ -1,45 +1,92 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 
 const NAV = [
-  { label: "Home", href: "#home" },
-  { label: "Our Solutions", href: "#solutions", caret: true },
-  { label: "About Us", href: "#about" },
+  { label: "Calculator", href: "/#solutions" },
+  { label: "Products", href: "/product" },
+  { label: "About Us", href: "/#footer" },
 ];
+
+/**
+ * Which color a page section wants the floating header to wear as it passes
+ * over it — set via `data-header-theme="dark" | "light"` on the section.
+ */
+type HeaderTheme = "dark" | "light";
+
+/** Probe point (px from viewport top) — kept inside the header's vertical
+ *  band across breakpoints so we can tell which section sits behind it. */
+const PROBE_Y = 40;
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState<HeaderTheme>("dark");
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-header-theme]"),
+    );
+    if (sections.length === 0) return;
+
+    const updateTheme = () => {
+      for (const section of sections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= PROBE_Y && rect.bottom > PROBE_Y) {
+          const value = section.dataset.headerTheme;
+          setTheme(value === "light" ? "light" : "dark");
+          return;
+        }
+      }
+    };
+
+    updateTheme();
+    window.addEventListener("scroll", updateTheme, { passive: true });
+    window.addEventListener("resize", updateTheme);
+    return () => {
+      window.removeEventListener("scroll", updateTheme);
+      window.removeEventListener("resize", updateTheme);
+    };
+  }, []);
+
+  const isLight = theme === "light";
 
   return (
-    <header className="absolute inset-x-0 top-0 z-50">
+    <header className="fixed inset-x-0 top-0 z-50">
       <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
-        <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-2.5 backdrop-blur-md sm:px-6">
-          <Logo variant="light" />
+        <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-2.5 backdrop-blur-md transition-colors sm:px-6">
+          <Link href="/#home" aria-label="Unicrore home">
+            <Logo variant={isLight ? "brand" : "light"} />
+          </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-8 md:flex">
-            {NAV.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="inline-flex items-center gap-1 text-sm font-medium text-white/80 transition hover:text-white"
-              >
-                {item.label}
-                {item.caret && (
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M6 9l6 6 6-6"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                )}
-              </a>
-            ))}
+          <nav className="hidden items-center gap-1 md:flex">
+            {NAV.map((item) => {
+              // Only page links (no "#") can be "current" — anchors on the
+              // homepage aren't a persistent location the way a route is.
+              const isActive = !item.href.includes("#") && pathname === item.href;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
+                    isActive
+                      ? isLight
+                        ? "bg-brand-700/10 text-brand-700"
+                        : "bg-white/15 text-white"
+                      : isLight
+                        ? "text-brand-700/80 hover:text-brand-700"
+                        : "text-white/80 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Desktop actions */}
@@ -65,7 +112,9 @@ export default function Header() {
             type="button"
             aria-label="Toggle menu"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-white md:hidden"
+            className={`inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors md:hidden ${
+              isLight ? "bg-brand-700/10 text-brand-700" : "bg-white/10 text-white"
+            }`}
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
               {open ? (
@@ -92,16 +141,22 @@ export default function Header() {
       {open && (
         <div className="mx-4 mt-2 rounded-2xl border border-white/10 bg-hero-via/95 p-4 backdrop-blur md:hidden">
           <nav className="flex flex-col gap-1">
-            {NAV.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10"
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV.map((item) => {
+              const isActive = !item.href.includes("#") && pathname === item.href;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`rounded-lg px-3 py-2.5 text-sm font-medium ${
+                    isActive ? "bg-white/15 text-white" : "text-white/85 hover:bg-white/10"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
             <div className="mt-2 flex gap-2">
               <a
                 href="#login"

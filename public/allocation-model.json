@@ -1,0 +1,21 @@
+{
+  "_note": "Illustrative example weights only — not the live allocation model. Placeholder pending the research team's real target-year weightings (spec section 15, item 9). Served as a static file for now per the build spec; swap for a live endpoint later without touching the component.",
+  "targetYears": [
+    {
+      "year": 2027,
+      "weights": { "equity": 30, "gold": 15, "liquid": 55 }
+    },
+    {
+      "year": 2035,
+      "weights": { "equity": 55, "gold": 15, "liquid": 30 }
+    },
+    {
+      "year": 2045,
+      "weights": { "equity": 70, "gold": 12, "liquid": 18 }
+    },
+    {
+      "year": 2055,
+      "weights": { "equity": 80, "gold": 10, "liquid": 10 }
+    }
+  ]
+}
