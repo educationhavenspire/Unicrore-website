@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 
-export const metadata: Metadata = { title: "Unicrore — Contact Us" };
+export const metadata: Metadata = {
+  title: "Unicrore — Contact Us",
+  description:
+    "Get in touch with Unicrore, or reach our broking partner Firstock directly for account, trading and fund-transfer support.",
+};
 
 export default function ContactUsPage() {
   return (

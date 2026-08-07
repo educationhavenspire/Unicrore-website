@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 
-export const metadata: Metadata = { title: "Unicrore — Portfolio Checkup" };
+export const metadata: Metadata = {
+  title: "Unicrore — Portfolio Checkup",
+  description:
+    "A self-serve portfolio health check is on our roadmap — in the meantime, a financial planner consultation is included free with every Unicrore goal portfolio.",
+};
 
 export default function PortfolioCheckupPage() {
   return (

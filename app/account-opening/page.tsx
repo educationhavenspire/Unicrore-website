@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 
-export const metadata: Metadata = { title: "Unicrore — Account Opening" };
+export const metadata: Metadata = {
+  title: "Unicrore — Account Opening",
+  description:
+    "Open a demat account with our broking partner, Firstock Broking Private Limited, to start investing with a Unicrore goal-based portfolio.",
+};
 
 export default function AccountOpeningPage() {
   return (

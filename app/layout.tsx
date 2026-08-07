@@ -3,6 +3,7 @@ import { Roboto, Playfair_Display } from "next/font/google";
 import localFont from "next/font/local";
 import ScrollReveal from "@/components/ScrollReveal";
 import Parallax from "@/components/Parallax";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import "./globals.css";
 
 // Primary typeface (headings) — MADE Kenfolg ("Made Kenflog" in the brand deck).
@@ -29,10 +30,30 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
+const TITLE = "Unicrore — Smart Tech for Financial Distributors";
+const DESCRIPTION =
+  "Everything you need to grow your distribution business — advanced tech, product research, learning, marketing and full support — so you can focus on your associates.";
+
 export const metadata: Metadata = {
-  title: "Unicrore — Transforming Mutual Fund Distribution with Advanced Tech",
-  description:
-    "Everything you need to grow your distribution business — advanced tech, product research, learning, marketing and full support — so you can focus on your associates.",
+  metadataBase: new URL("https://www.unicrore.com"),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://www.unicrore.com",
+    siteName: "Unicrore",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
   icons: {
     // SVG first for browsers that support it; PNG fallbacks are what
     // crawlers (Google Search included) and older clients actually rely on.
@@ -46,6 +67,16 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+};
+
+// Minimal Organization schema — same shape already used on /product.
+// Keeping it to fields that are true regardless of page: name and logo.
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Unicrore",
+  url: "https://www.unicrore.com",
+  logo: "https://www.unicrore.com/icon-512.png",
 };
 
 export default function RootLayout({
@@ -62,6 +93,11 @@ export default function RootLayout({
         <ScrollReveal />
         <Parallax />
         {children}
+        <FloatingWhatsApp />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
       </body>
     </html>
   );

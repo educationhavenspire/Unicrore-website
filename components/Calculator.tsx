@@ -28,6 +28,7 @@ function amountRange(mode: Mode) {
 
 export default function Calculator() {
   const [mode, setMode] = useState<Mode>("sip");
+  const [copied, setCopied] = useState(false);
   const [monthly, setMonthly] = useState(10000); // SIP / Step-up monthly
   const [corpus, setCorpus] = useState(1000000); // Lumpsum / SWP total
   const [withdrawal, setWithdrawal] = useState(10000); // SWP monthly withdrawal
@@ -81,6 +82,31 @@ export default function Calculator() {
   }, [mode, amount, withdrawal, stepUp, rate, years]);
 
   const headlineLabel = mode === "swp" ? "Final Balance" : "Total Value";
+
+  const copyHeadline = async () => {
+    const text = formatINR(result.headline);
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // navigator.clipboard can be blocked (permissions, insecure context,
+      // older browsers) — fall back to the execCommand approach.
+      const el = document.createElement("textarea");
+      el.value = text;
+      el.style.position = "fixed";
+      el.style.opacity = "0";
+      document.body.appendChild(el);
+      el.focus();
+      el.select();
+      try {
+        document.execCommand("copy");
+      } catch {
+        // no copy mechanism available in this browser
+      }
+      document.body.removeChild(el);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
 
   return (
     <section id="solutions" data-header-theme="light" className="bg-lavender-50 pb-6">
@@ -191,8 +217,19 @@ export default function Calculator() {
                 Results
               </div>
               <div className="mt-1 text-xs text-white/50">{headlineLabel}</div>
-              <div className="mt-1 text-3xl font-bold sm:text-4xl lg:text-[2.6rem]">
-                {formatINR(result.headline)}
+              <div className="mt-1 flex items-center gap-2">
+                <span className="text-3xl font-bold sm:text-4xl lg:text-[2.6rem]">
+                  {formatINR(result.headline)}
+                </span>
+                <button
+                  type="button"
+                  onClick={copyHeadline}
+                  aria-label="Copy result"
+                  title={copied ? "Copied!" : "Copy result"}
+                  className="shrink-0 rounded-lg p-1.5 text-white/60 transition hover:bg-white/10 hover:text-white"
+                >
+                  {copied ? <CheckIcon /> : <CopyIcon />}
+                </button>
               </div>
 
               <div className="mt-6 space-y-4 sm:mt-8">
@@ -279,7 +316,7 @@ export default function Calculator() {
               href="https://wa.me/919524433702?text=Hi%2C%20I%27d%20like%20a%20free%20portfolio%20health%20check."
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-brand inline-flex shrink-0 items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition hover:brightness-110"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#25D366]/30 transition hover:brightness-110"
             >
               <WhatsAppIcon />
               Get my free check
@@ -288,6 +325,33 @@ export default function Calculator() {
         </div>
       </div>
     </section>
+  );
+}
+
+function CopyIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="9" y="9" width="12" height="12" rx="2" stroke="currentColor" strokeWidth="2" />
+      <path
+        d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M20 6 9 17l-5-5"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 

@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 
-export const metadata: Metadata = { title: "Unicrore — About Us" };
+export const metadata: Metadata = {
+  title: "Unicrore — About Us",
+  description:
+    "A technology platform for financial distributors, independent financial advisors and their clients — guided, team-curated portfolios for investors, and tools, research and support for distributors.",
+};
 
 export default function AboutUsPage() {
   return (
     <PageShell title="About Us" eyebrow="Company">
       <p>
-        Unicrore is a technology platform built for mutual fund distributors,
+        Unicrore is a technology platform built for financial distributors,
         independent financial advisors and their clients. We started with a
         simple observation: distributors spend more time wrestling with tools
         than growing their practice, and their clients spend more time

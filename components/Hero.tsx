@@ -3,8 +3,6 @@ import Header from "./Header";
 import { Blob, RingBlob, DotPattern } from "./Decor";
 import AnimatedStat from "./AnimatedStat";
 import TrustedBy from "./TrustedBy";
-import { heroChecklist } from "@/content/product-page";
-
 const STATS: {
   value: number;
   decimals?: number;
@@ -59,11 +57,12 @@ export default function Hero() {
       </div>
 
       {/* Fixed-height stage for the video + blend overlays, pinned to the
-          top of the section rather than stretching with it. The hero's
-          actual content can run taller than one screen (the checklist panel
-          pushes it well past lg:min-h-screen) — without this, the video's
-          bottom-0 anchor would drag the wave down with it, leaving a big
-          gap of flat background above it instead of sitting under the copy. */}
+          top of the section rather than stretching with it. The content
+          column below is forced to at least one screen tall (sm:min-h-screen)
+          so Trusted-By stays below the fold — without this fixed stage, the
+          video's bottom-0 anchor would stretch down with that height, leaving
+          a big gap of flat background above it instead of sitting under the
+          copy. */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-screen">
         {/* Background video — the mood-setting highlight. Anchored full-width
             along the bottom at its natural aspect (like the source framing), so
@@ -97,7 +96,7 @@ export default function Hero() {
 
       <Header />
 
-      <div className="relative z-20 mx-auto grid max-w-7xl items-center gap-8 px-5 pb-10 pt-16 sm:px-8 sm:pb-14 sm:pt-20 lg:grid-cols-2 lg:gap-12 lg:pb-16 lg:pt-24">
+      <div className="relative z-20 mx-auto grid max-w-7xl items-center gap-8 px-5 pb-10 pt-16 sm:min-h-screen sm:px-8 sm:pb-14 sm:pt-20 lg:grid-cols-2 lg:gap-12 lg:pb-16 lg:pt-24">
         {/* Left: copy */}
         <div>
           <h1 className="font-serif text-[2.1rem] font-semibold leading-[1.15] text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.1]">
@@ -107,43 +106,6 @@ export default function Hero() {
             <br />
             <span className="text-gradient-brand">Done.</span>
           </h1>
-          <div className="mt-4 max-w-xl rounded-2xl border border-white/10 border-l-4 border-l-accent bg-ink-900/60 p-5 backdrop-blur-sm sm:mt-5 sm:p-6">
-            <p className="text-xs font-bold uppercase tracking-[0.08em] text-accent-soft">
-              {heroChecklist.eyebrow}
-            </p>
-            <h2 className="mt-2 font-serif text-xl font-semibold leading-tight text-white sm:text-2xl">
-              {heroChecklist.heading}
-            </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-white/70">
-              {heroChecklist.body}
-            </p>
-            <ul className="mt-4 grid grid-cols-1 gap-x-5 gap-y-1.5 sm:grid-cols-2">
-              {heroChecklist.items.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-center gap-2 text-sm text-white/85"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="shrink-0 text-accent-soft"
-                  >
-                    <path
-                      d="M5 12l4 4 10-10"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
           {/* Stats with dividers */}
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-6 sm:gap-y-5">
             {STATS.map((s, i) => (

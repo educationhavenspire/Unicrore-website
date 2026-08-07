@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 
-export const metadata: Metadata = { title: "Unicrore — Fund Transfer" };
+export const metadata: Metadata = {
+  title: "Unicrore — Fund Transfer",
+  description:
+    "Manage deposits and withdrawals directly through your Firstock demat account — Unicrore never holds or moves client funds.",
+};
 
 export default function FundTransferPage() {
   return (

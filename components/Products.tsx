@@ -1,12 +1,5 @@
 import Image from "next/image";
-
-const SEGMENTS = [
-  { label: "Stocks", icon: "M3 17l6-6 4 4 7-8" },
-  { label: "Insurance", icon: "M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z" },
-  { label: "Bonds", icon: "M4 6h16M4 12h16M4 18h10" },
-  { label: "Fixed Deposits", icon: "M3 10h18M5 10V7a2 2 0 012-2h10a2 2 0 012 2v3M4 10v8h16v-8" },
-  { label: "NPS & More", icon: "M12 4v16m-8-8h16" },
-];
+import { heroChecklist } from "@/content/product-page";
 
 export default function Products() {
   return (
@@ -15,24 +8,21 @@ export default function Products() {
         data-reveal
         className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2"
       >
-        {/* Left copy */}
+        {/* Left copy — moved here from the Hero checklist panel; same
+            content, this is just where it lives now. */}
         <div>
           <p className="text-sm font-semibold uppercase tracking-wider text-brand">
-            Wide-range of financial products
+            {heroChecklist.eyebrow}
           </p>
           <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl">
-            Stocks, Insurance,
-            <br /> Bonds &amp; More
+            {heroChecklist.heading}
           </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted">
-            Our platform houses 5000+ financial products across stocks, fixed
-            deposits, bonds, insurance, PMS, and NPS. There&apos;s
-            a product for every need and life stage — so you never miss a chance
-            to strengthen your associate relationships and grow their wealth.
+            {heroChecklist.body}
           </p>
           <ul className="mt-7 grid grid-cols-2 gap-3 text-sm font-medium text-ink">
-            {SEGMENTS.map((s) => (
-              <li key={s.label} className="flex items-center gap-2">
+            {heroChecklist.items.map((item) => (
+              <li key={item} className="flex items-center gap-2">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-lavender-100 text-brand">
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
                     <path
@@ -44,7 +34,7 @@ export default function Products() {
                     />
                   </svg>
                 </span>
-                {s.label}
+                {item}
               </li>
             ))}
           </ul>

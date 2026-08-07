@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 
-export const metadata: Metadata = { title: "Unicrore — Become a Partner" };
+export const metadata: Metadata = {
+  title: "Unicrore — Become a Partner",
+  description:
+    "Advanced tech, product research, learning and marketing support, and a dedicated relationship manager for MFDs and independent financial advisors who partner with Unicrore.",
+};
 
 const BENEFITS = [
   {

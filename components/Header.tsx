@@ -57,7 +57,11 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
-        <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-2.5 backdrop-blur-md transition-colors sm:px-6">
+        <div
+          className={`flex items-center justify-between rounded-2xl bg-white/[0.05] px-4 py-2.5 backdrop-blur-md transition-colors sm:px-6 border ${
+            isLight ? "border-black/10" : "border-white/20"
+          }`}
+        >
           <Link href="/#home" aria-label="Unicrore home">
             <Logo variant={isLight ? "brand" : "light"} />
           </Link>
@@ -93,7 +97,7 @@ export default function Header() {
           <div className="hidden items-center gap-3 md:flex">
             <a
               href="https://app.firstock.in/login"
-              className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-ink transition hover:bg-white/90"
+              className="rounded-full border border-black/10 bg-white px-5 py-2 text-sm font-semibold text-ink transition hover:bg-white/90"
             >
               Login
             </a>
@@ -160,7 +164,7 @@ export default function Header() {
             <div className="mt-2 flex gap-2">
               <a
                 href="#login"
-                className="flex-1 rounded-full bg-white px-4 py-2 text-center text-sm font-semibold text-ink"
+                className="flex-1 rounded-full border border-black/10 bg-white px-4 py-2 text-center text-sm font-semibold text-ink"
               >
                 Login
               </a>

@@ -14,7 +14,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const title = POLICY_PAGES[slug];
-  return { title: title ? `Unicrore — ${title}` : "Unicrore" };
+  return {
+    title: title ? `Unicrore — ${title}` : "Unicrore",
+    description: title
+      ? `${title} — Unicrore's regulatory and legal disclosures for investors.`
+      : undefined,
+  };
 }
 
 export default async function PolicyPage({

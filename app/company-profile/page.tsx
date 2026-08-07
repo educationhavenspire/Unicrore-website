@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 
-export const metadata: Metadata = { title: "Unicrore — Company Profile" };
+export const metadata: Metadata = {
+  title: "Unicrore — Company Profile",
+  description:
+    "Unicrore's registered office, broking and depository details — investment execution and custody handled through our registered broking partner, Firstock Broking Private Limited.",
+};
 
 const PROFILE: { label: string; value: string }[] = [
   { label: "Entity", value: "Unicrore" },
@@ -30,7 +34,7 @@ export default function CompanyProfilePage() {
   return (
     <PageShell title="Company Profile" eyebrow="Company">
       <p>
-        Unicrore operates a technology platform for mutual fund distributors
+        Unicrore operates a technology platform for financial distributors
         and their clients, with investment execution and custody handled
         through our registered broking partner.
       </p>

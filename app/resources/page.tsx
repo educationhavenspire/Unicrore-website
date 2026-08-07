@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 
-export const metadata: Metadata = { title: "Unicrore — Resources" };
+export const metadata: Metadata = {
+  title: "Unicrore — Resources",
+  description:
+    "Guides and tools for Unicrore investors — the investment calculator, guided investing FAQ, and product walkthroughs.",
+};
 
 const RESOURCES = [
   {

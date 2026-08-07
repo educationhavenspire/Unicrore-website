@@ -285,16 +285,6 @@ export default function Footer() {
         <GhostWordmark />
       </footer>
 
-      {/* Back to top */}
-      <a
-        href="#"
-        aria-label="Back to top"
-        className="fixed bottom-4 right-4 z-40 inline-flex h-[42px] w-[42px] items-center justify-center rounded-full bg-[#12131a] text-white shadow-[0_10px_30px_rgba(18,19,26,0.2)] transition hover:bg-[#451f55]"
-      >
-        <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
-          <path d="m12 7.4 6.6 6.6-1.4 1.4-5.2-5.2-5.2 5.2L5.4 14 12 7.4Z" />
-        </svg>
-      </a>
     </div>
   );
 }
