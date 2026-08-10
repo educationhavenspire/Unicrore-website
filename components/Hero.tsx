@@ -99,7 +99,7 @@ export default function Hero() {
 
       <Header />
 
-      <div className="relative z-20 mx-auto grid max-w-7xl items-center gap-8 px-5 pb-10 pt-16 sm:min-h-screen sm:px-8 sm:pb-14 sm:pt-20 lg:grid-cols-2 lg:gap-12 lg:pb-16 lg:pt-24">
+      <div className="relative z-20 mx-auto grid max-w-7xl items-center gap-8 px-5 pb-10 pt-24 sm:min-h-screen sm:px-8 sm:pb-14 sm:pt-24 lg:grid-cols-2 lg:gap-12 lg:pb-16 lg:pt-28">
         {/* Left: copy */}
         <div>
           <h1 className="font-serif text-[2.1rem] font-semibold leading-[1.15] text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.1]">
