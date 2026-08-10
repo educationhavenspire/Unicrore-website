@@ -68,16 +68,25 @@ export default function Calculator() {
 
     // SWP — withdraw a fixed amount each month from a corpus that keeps growing
     let balance = amount;
-    for (let m = 0; m < n && balance > 0; m++) {
-      balance = balance * (1 + i) - withdrawal;
+    let withdrawn = 0;
+    let depleted = false;
+    for (let m = 0; m < n; m++) {
+      balance = balance * (1 + i);
+      const draw = Math.min(withdrawal, balance);
+      balance -= draw;
+      withdrawn += draw;
+      if (balance <= 0) {
+        depleted = true;
+        break;
+      }
     }
     const finalBalance = Math.max(balance, 0);
     return {
       headline: finalBalance,
       corpus: amount,
-      withdrawn: withdrawal * n,
+      withdrawn,
       value: finalBalance,
-      depleted: balance <= 0,
+      depleted,
     };
   }, [mode, amount, withdrawal, stepUp, rate, years]);
 
