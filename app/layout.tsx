@@ -69,14 +69,27 @@ export const metadata: Metadata = {
   },
 };
 
-// Minimal Organization schema — same shape already used on /product.
-// Keeping it to fields that are true regardless of page: name and logo.
+// Organization schema — every field here is already published elsewhere on
+// the site (Footer, About Us, Company Profile); nothing new is asserted.
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Unicrore",
   url: "https://www.unicrore.com",
   logo: "https://www.unicrore.com/icon-512.png",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "9/483, Opposite Infopark, Smart City Short Road, Edachira",
+    addressLocality: "Kakkanad, Kochi",
+    addressRegion: "Kerala",
+    postalCode: "682030",
+    addressCountry: "IN",
+  },
+  sameAs: [
+    "https://www.linkedin.com/company/unicrore/",
+    "https://www.instagram.com/unicrore/",
+    "https://www.youtube.com/@unicrore",
+  ],
 };
 
 export default function RootLayout({

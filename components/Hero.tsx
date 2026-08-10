@@ -84,7 +84,10 @@ export default function Hero() {
           playsInline
           aria-hidden="true"
         >
-          {/* <source src="/hero-bg.webm" type="video/webm" /> */}
+          {/* WebM first — ~656KB vs the MP4's ~6.6MB, a ~10x transfer
+              saving. All modern browsers support it; MP4 is the fallback
+              for anything that doesn't. */}
+          <source src="/hero-bg.webm" type="video/webm" />
           <source src="/hero-bg.mp4" type="video/mp4" />
         </video>
 

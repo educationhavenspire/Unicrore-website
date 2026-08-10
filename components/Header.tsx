@@ -163,7 +163,7 @@ export default function Header() {
             })}
             <div className="mt-2 flex gap-2">
               <a
-                href="#login"
+                href="https://app.firstock.in/login"
                 className="flex-1 rounded-full border border-black/10 bg-white px-4 py-2 text-center text-sm font-semibold text-ink"
               >
                 Login

@@ -51,11 +51,11 @@ function ProductWheel() {
   return (
     <div className="mx-auto w-full max-w-md">
       <Image
-        src="/Button - animation.png"
-        alt="Unicrore product wheel illustrating stocks, insurance, bonds, fixed deposits, and NPS"
-        width={1000}
-        height={1010}
-        sizes="(min-width: 1024px) 448px, 100vw"
+        src="/product-wheel.png"
+        alt="Unicrore curated portfolio wheel — ETF portfolios, SIP/SWP, equity gold and liquid, quarterly rebalancing, financial planning and tax consultation"
+        width={1254}
+        height={1254}
+        sizes="448px"
         className="mx-auto h-auto w-full object-contain"
       />
     </div>
