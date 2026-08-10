@@ -66,12 +66,15 @@ export default function Calculator() {
       return { headline: value, invested: amount, value };
     }
 
-    // SWP — withdraw a fixed amount each month from a corpus that keeps growing
+    // SWP — withdraw a fixed amount each month from a corpus that keeps growing.
+    // Uses the effective monthly rate (industry-standard for SWP, matches Groww
+    // et al.) rather than the nominal rate/12 used for SIP/Step-up above.
+    const iSwp = Math.pow(1 + rate / 100, 1 / 12) - 1;
     let balance = amount;
     let withdrawn = 0;
     let depleted = false;
     for (let m = 0; m < n; m++) {
-      balance = balance * (1 + i);
+      balance = balance * (1 + iSwp);
       const draw = Math.min(withdrawal, balance);
       balance -= draw;
       withdrawn += draw;
