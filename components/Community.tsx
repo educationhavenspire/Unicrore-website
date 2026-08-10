@@ -16,7 +16,7 @@ const CARDS = [
     platform: "Community",
     value: "3.05L+",
     cta: "Join Community",
-    href: "https://www.instagram.com/unicrore/",
+    href: "https://wa.me/919524433702",
     iconSrc: "/whatsapp-icon.png",
     iconScale: "",
   },

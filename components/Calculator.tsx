@@ -411,7 +411,8 @@ function Slider({
   };
 
   const commit = () => {
-    const n = Number((editing ?? "").replace(/[^0-9.]/g, ""));
+    if (editing === null) return; // focused/blurred without typing — leave value as-is
+    const n = Number(editing.replace(/[^0-9.]/g, ""));
     onChange(
       editing === "" || Number.isNaN(n)
         ? min
