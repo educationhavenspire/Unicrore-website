@@ -5,7 +5,6 @@ const TESTIMONIALS = [
     quote:
       "Unicrore's tech gave my practice a serious edge. Onboarding associates and tracking their portfolios now takes minutes, not days.",
     name: "Rahul Verma",
-    role: "Distribution Partner, Pune",
     initials: "RV",
     featured: false,
   },
@@ -13,7 +12,6 @@ const TESTIMONIALS = [
     quote:
       "Unicrore's identity system brings clarity and consistency to our brand. It's scalable, thoughtfully designed, and truly built for the future.",
     name: "Anusha Sharma",
-    role: "CEO, Fintech",
     initials: "AS",
     featured: true,
   },
@@ -21,7 +19,6 @@ const TESTIMONIALS = [
     quote:
       "A scalable, dependable system that grows with you. The support team genuinely understands what distributors need.",
     name: "Karan Mehta",
-    role: "Wealth Advisor, Delhi",
     initials: "KM",
     featured: false,
   },
@@ -94,21 +91,12 @@ export default function Testimonials() {
               >
                 {t.initials}
               </span>
-              <span>
-                <span
-                  className={`block text-sm font-semibold ${
-                    t.featured ? "text-ink" : "text-white"
-                  }`}
-                >
-                  {t.name}
-                </span>
-                <span
-                  className={`block text-xs ${
-                    t.featured ? "text-muted" : "text-white/50"
-                  }`}
-                >
-                  {t.role}
-                </span>
+              <span
+                className={`text-sm font-semibold ${
+                  t.featured ? "text-ink" : "text-white"
+                }`}
+              >
+                {t.name}
               </span>
             </figcaption>
           </figure>

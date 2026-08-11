@@ -3,7 +3,9 @@
 import { useMemo, useState } from "react";
 
 function formatINR(n: number): string {
-  return "₹ " + Math.round(n).toLocaleString("en-IN");
+  const rounded = Math.round(n);
+  const sign = rounded < 0 ? "-" : "";
+  return sign + "₹ " + Math.abs(rounded).toLocaleString("en-IN");
 }
 
 type Mode = "sip" | "stepup" | "lumpsum" | "swp";
@@ -72,24 +74,17 @@ export default function Calculator() {
     const iSwp = Math.pow(1 + rate / 100, 1 / 12) - 1;
     let balance = amount;
     let withdrawn = 0;
-    let depleted = false;
     for (let m = 0; m < n; m++) {
       balance = balance * (1 + iSwp);
-      const draw = Math.min(withdrawal, balance);
-      balance -= draw;
-      withdrawn += draw;
-      if (balance <= 0) {
-        depleted = true;
-        break;
-      }
+      balance -= withdrawal;
+      withdrawn += withdrawal;
     }
-    const finalBalance = Math.max(balance, 0);
     return {
-      headline: finalBalance,
+      headline: balance,
       corpus: amount,
       withdrawn,
-      value: finalBalance,
-      depleted,
+      value: balance,
+      depleted: balance < 0,
     };
   }, [mode, amount, withdrawal, stepUp, rate, years]);
 
