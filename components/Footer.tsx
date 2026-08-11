@@ -32,8 +32,6 @@ const LINK_COLUMNS = [
   },
 ];
 
-// SEBI SCORES is the real government grievance portal, not an on-site page —
-// it links out directly rather than through /policies/[slug].
 const POLICY_LINKS = [
   { label: "Terms & Conditions", href: "/policies/terms-and-conditions" },
   { label: "Policies & Procedures", href: "/policies/policies-and-procedures" },
@@ -41,7 +39,7 @@ const POLICY_LINKS = [
   { label: "Privacy Policy", href: "/policies/privacy-policy" },
   { label: "Disclosure", href: "/policies/disclosure" },
   { label: "Investor Charter", href: "/policies/investor-charter" },
-  { label: "SEBI SCORES", href: "https://scores.gov.in", external: true },
+  { label: "SEBI SCORES", href: "/policies/sebi-scores" },
   { label: "Investor Education", href: "/policies/investor-education" },
   { label: "Risk Disclosure", href: "/policies/risk-disclosure" },
   { label: "Account Closure", href: "/policies/account-closure" },
@@ -272,8 +270,6 @@ export default function Footer() {
             <a
               key={p.label}
               href={p.href}
-              target={p.external ? "_blank" : undefined}
-              rel={p.external ? "noopener noreferrer" : undefined}
               className="text-[11px] leading-[1.45] text-[#505362] transition hover:text-[#5d2a73]"
             >
               {p.label}

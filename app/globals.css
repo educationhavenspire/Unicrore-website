@@ -37,6 +37,19 @@ html {
 body {
   background: #ffffff;
   color: var(--color-ink);
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Inputs still need normal text selection/caret behaviour to be usable
+   (e.g. the calculator's amount fields). */
+input,
+textarea,
+[contenteditable="true"] {
+  cursor: auto;
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 /* Primary brand gradient (buttons, accents) */
@@ -123,6 +136,27 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .btn-cta {
+    animation: none;
+  }
+}
+
+/* Calculator result figures — a quick pop whenever the value changes,
+   retriggered by remounting the node (see key= usage in Calculator.tsx). */
+@keyframes result-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-result {
+  animation: result-pop 0.35s cubic-bezier(0.16, 0.84, 0.44, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-result {
     animation: none;
   }
 }

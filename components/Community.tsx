@@ -62,13 +62,13 @@ export default function Community() {
           <br className="hidden sm:block" /> Smarter with Unicrore
         </h2>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-3">
+        <div className="mt-12 grid grid-cols-3 divide-x divide-lavender-200 overflow-hidden rounded-xl border border-lavender-200 bg-white shadow-sm sm:gap-6 sm:divide-x-0 sm:overflow-visible sm:rounded-none sm:border-none sm:bg-transparent sm:shadow-none">
           {CARDS.map((c) => (
             <div
               key={c.key}
-              className="group rounded-2xl border border-lavender-200 bg-white p-8 text-center shadow-sm transition hover:shadow-lg hover:shadow-brand/10"
+              className="group p-3 text-center transition hover:bg-lavender-50 sm:rounded-2xl sm:border sm:border-lavender-200 sm:bg-white sm:p-8 sm:shadow-sm sm:hover:bg-white sm:hover:shadow-lg sm:hover:shadow-brand/10"
             >
-              <div className="mx-auto flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl">
+              <div className="mx-auto flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl sm:h-14 sm:w-14 sm:rounded-2xl">
                 <Image
                   src={c.iconSrc}
                   alt={`${c.key} icon`}
@@ -79,15 +79,15 @@ export default function Community() {
               </div>
               {c.value ? (
                 <>
-                  <div className="mt-5 text-4xl font-bold text-ink">
+                  <div className="mt-2.5 text-lg font-bold text-ink sm:mt-5 sm:text-4xl">
                     {c.value}
                   </div>
-                  <div className="mt-1 text-sm font-medium text-muted">
+                  <div className="mt-0.5 text-[11px] font-medium text-muted sm:mt-1 sm:text-sm">
                     {c.platform}
                   </div>
                 </>
               ) : (
-                <div className="mt-5 text-2xl font-bold text-ink">
+                <div className="mt-2.5 text-sm font-bold text-ink sm:mt-5 sm:text-2xl">
                   {c.platform}
                 </div>
               )}
@@ -95,10 +95,14 @@ export default function Community() {
                 href={c.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition group-hover:gap-2.5"
+                className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-brand transition group-hover:gap-2 sm:mt-5 sm:gap-1.5 sm:text-sm sm:group-hover:gap-2.5"
               >
                 {c.cta}
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="h-3 w-3 shrink-0 sm:h-[15px] sm:w-[15px]"
+                >
                   <path
                     d="M5 12h14M13 6l6 6-6 6"
                     stroke="currentColor"

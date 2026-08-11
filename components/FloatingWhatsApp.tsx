@@ -1,5 +1,4 @@
-// Placeholder destination — swap for the real WhatsApp community link once
-// it's available (see conversation with the team, 2026-08-07).
+// Same number used by the Community and Calculator WhatsApp links.
 const WHATSAPP_HREF = "https://wa.me/919524433702";
 
 export default function FloatingWhatsApp() {

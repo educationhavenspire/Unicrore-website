@@ -225,7 +225,10 @@ export default function Calculator() {
               </div>
               <div className="mt-1 text-xs text-white/50">{headlineLabel}</div>
               <div className="mt-1 flex items-center gap-2">
-                <span className="text-3xl font-bold sm:text-4xl lg:text-[2.6rem]">
+                <span
+                  key={Math.round(result.headline)}
+                  className="animate-result text-3xl font-bold sm:text-4xl lg:text-[2.6rem]"
+                >
                   {formatINR(result.headline)}
                 </span>
                 <button
@@ -471,7 +474,8 @@ function ResultRow({
     <div className="flex items-center justify-between">
       <span className="text-sm text-white/60">{label}</span>
       <span
-        className={`text-sm ${bold ? "font-bold" : "font-semibold"} ${
+        key={value}
+        className={`animate-result text-sm ${bold ? "font-bold" : "font-semibold"} ${
           accent ? "text-accent-soft" : "text-white"
         }`}
       >

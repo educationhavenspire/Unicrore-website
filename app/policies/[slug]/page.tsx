@@ -13,11 +13,11 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const title = POLICY_PAGES[slug];
+  const policy = POLICY_PAGES[slug];
   return {
-    title: title ? `Unicrore — ${title}` : "Unicrore",
-    description: title
-      ? `${title} — Unicrore's regulatory and legal disclosures for investors.`
+    title: policy ? `Unicrore — ${policy.title}` : "Unicrore",
+    description: policy
+      ? `${policy.title} — Unicrore's regulatory and legal disclosures for investors.`
       : undefined,
   };
 }
@@ -28,8 +28,8 @@ export default async function PolicyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const title = POLICY_PAGES[slug];
-  if (!title) notFound();
+  const policy = POLICY_PAGES[slug];
+  if (!policy) notFound();
 
-  return <PolicyPageShell title={title} />;
+  return <PolicyPageShell policy={policy} />;
 }
