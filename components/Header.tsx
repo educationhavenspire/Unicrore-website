@@ -52,6 +52,27 @@ export default function Header() {
     };
   }, []);
 
+  // Close the mobile menu whenever the route changes (e.g. tapping a link
+  // that navigates rather than just scrolling to an anchor on this page).
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  // Lock body scroll and allow Escape to close while the mobile menu is open.
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
   const isLight = theme === "light";
 
   return (
@@ -111,57 +132,60 @@ export default function Header() {
             </a>
           </div>
 
-          {/* Mobile toggle */}
+          {/* Mobile toggle — three bars morph into an X */}
           <button
             type="button"
             aria-label="Toggle menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors md:hidden ${
+            className={`relative inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors md:hidden ${
               isLight ? "bg-brand-700/10 text-brand-700" : "bg-white/10 text-white"
             }`}
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              {open ? (
-                <path
-                  d="M6 6l12 12M18 6L6 18"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              ) : (
-                <path
-                  d="M4 7h16M4 12h16M4 17h16"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              )}
-            </svg>
+            <span
+              className={`absolute h-[1.5px] w-4 bg-current transition-all duration-300 ease-out ${
+                open ? "translate-y-0 rotate-45" : "-translate-y-[5px] rotate-0"
+              }`}
+            />
+            <span
+              className={`absolute h-[1.5px] w-4 bg-current transition-all duration-200 ease-out ${
+                open ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100"
+              }`}
+            />
+            <span
+              className={`absolute h-[1.5px] w-4 bg-current transition-all duration-300 ease-out ${
+                open ? "translate-y-0 -rotate-45" : "translate-y-[5px] rotate-0"
+              }`}
+            />
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
-      {open && (
-        <div className="mx-4 mt-2 rounded-2xl border border-white/10 bg-hero-via/95 p-4 backdrop-blur md:hidden">
-          <nav className="flex flex-col gap-1">
-            {NAV.map((item) => {
-              const isActive = !item.href.includes("#") && pathname === item.href;
-              return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`rounded-lg px-3 py-2.5 text-sm font-medium ${
-                    isActive ? "bg-white/15 text-white" : "text-white/85 hover:bg-white/10"
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
-            <div className="mt-2 flex gap-2">
+      {/* Mobile menu backdrop — dims the page and closes the menu on tap */}
+      <div
+        aria-hidden="true"
+        onClick={() => setOpen(false)}
+        className={`fixed inset-0 -z-10 bg-black/40 backdrop-blur-sm transition-opacity duration-300 md:hidden ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+
+      {/* Mobile menu — height-animated so it slides open/closed smoothly */}
+      <div
+        id="mobile-menu"
+        className={`mx-4 grid transition-[grid-template-rows] duration-300 ease-out md:hidden ${
+          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <nav
+            inert={!open}
+            className={`mt-2 flex flex-col gap-1 rounded-2xl border border-white/10 bg-hero-via/95 p-4 backdrop-blur transition-all duration-300 ease-out ${
+              open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
+            }`}
+          >
+            <div className="flex gap-2">
               <a
                 href="https://app.firstock.in/login"
                 className="flex-1 rounded-full border border-black/10 bg-white px-4 py-2 text-center text-sm font-semibold text-ink"
@@ -177,9 +201,26 @@ export default function Header() {
                 Sign Up
               </a>
             </div>
+            <div className="my-2 h-px bg-white/10" />
+            {NAV.map((item) => {
+              const isActive = !item.href.includes("#") && pathname === item.href;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                    isActive ? "bg-white/15 text-white" : "text-white/85 hover:bg-white/10"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
         </div>
-      )}
+      </div>
     </header>
   );
 }
