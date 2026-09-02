@@ -165,7 +165,7 @@ export default function Footer() {
         <Divider className="my-12" />
 
         <div className="mb-6 flex justify-start text-[11px] text-[#747783] lg:justify-end">
-          © 2026 Unicrore. All rights reserved.
+          © 2026 Unicrore Software Solutions LLP. All rights reserved.
         </div>
 
         <article className="relative z-10 max-w-[1230px] space-y-5">
