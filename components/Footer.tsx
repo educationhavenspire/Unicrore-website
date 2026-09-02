@@ -277,6 +277,10 @@ export default function Footer() {
           ))}
         </nav>
 
+        <div className="relative z-20 mb-6 flex justify-start text-[11px] text-[#747783] lg:justify-center">
+          © 2026 Unicrore Software Solutions LLP. All rights reserved.
+        </div>
+
         {/* Ghost wordmark watermark with cursor-following spotlight reveal */}
         <GhostWordmark />
       </footer>
