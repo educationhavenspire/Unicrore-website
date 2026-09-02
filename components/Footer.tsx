@@ -275,6 +275,9 @@ export default function Footer() {
               {p.label}
             </a>
           ))}
+          <span className="text-[11px] leading-[1.45] text-[#505362]">
+            © 2026 Unicrore Software Solutions LLP. All rights reserved.
+          </span>
         </nav>
 
         {/* Ghost wordmark watermark with cursor-following spotlight reveal */}
