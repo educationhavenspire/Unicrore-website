@@ -11,6 +11,10 @@ const NAV = [
   { label: "About Us", href: "/#footer" },
 ];
 
+/** Haven Ark, the learning platform — a separate deploy on its own
+ *  subdomain, so it's an external link rather than a route. */
+const LMS_URL = "https://lms.unicrore.com";
+
 /**
  * Which color a page section wants the floating header to wear as it passes
  * over it — set via `data-header-theme="dark" | "light"` on the section.
@@ -77,7 +81,7 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6">
         <div
           className={`flex items-center justify-between rounded-2xl bg-white/[0.05] px-4 py-2.5 backdrop-blur-md transition-colors sm:px-6 border ${
             isLight ? "border-black/10" : "border-white/20"
@@ -88,7 +92,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav className="hidden items-center gap-1 lg:flex">
             {NAV.map((item) => {
               // Only page links (no "#") can be "current" — anchors on the
               // homepage aren't a persistent location the way a route is.
@@ -115,7 +119,19 @@ export default function Header() {
           </nav>
 
           {/* Desktop actions */}
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-2 lg:flex">
+            <a
+              href={LMS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`rounded-full border px-5 py-2 text-sm font-semibold transition ${
+                isLight
+                  ? "border-brand-700/25 text-brand-700 hover:border-brand-700/50 hover:bg-brand-700/5"
+                  : "border-white/25 text-white hover:border-white/50 hover:bg-white/10"
+              }`}
+            >
+              Learn Markets
+            </a>
             <a
               href="https://app.firstock.in/login"
               className="rounded-full border border-black/10 bg-white px-5 py-2 text-sm font-semibold text-ink transition hover:bg-white/90"
@@ -139,7 +155,7 @@ export default function Header() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
-            className={`relative inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors md:hidden ${
+            className={`relative inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors lg:hidden ${
               isLight ? "bg-brand-700/10 text-brand-700" : "bg-white/10 text-white"
             }`}
           >
@@ -166,7 +182,7 @@ export default function Header() {
       <div
         aria-hidden="true"
         onClick={() => setOpen(false)}
-        className={`fixed inset-0 -z-10 bg-black/40 backdrop-blur-sm transition-opacity duration-300 md:hidden ${
+        className={`fixed inset-0 -z-10 bg-black/40 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
@@ -174,7 +190,7 @@ export default function Header() {
       {/* Mobile menu — height-animated so it slides open/closed smoothly */}
       <div
         id="mobile-menu"
-        className={`mx-4 grid transition-[grid-template-rows] duration-300 ease-out md:hidden ${
+        className={`mx-4 grid transition-[grid-template-rows] duration-300 ease-out lg:hidden ${
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
       >
@@ -201,6 +217,14 @@ export default function Header() {
                 Sign Up
               </a>
             </div>
+            <a
+              href={LMS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 rounded-full border border-white/25 px-4 py-2 text-center text-sm font-semibold text-white"
+            >
+              Learn Markets
+            </a>
             <div className="my-2 h-px bg-white/10" />
             {NAV.map((item) => {
               const isActive = !item.href.includes("#") && pathname === item.href;
