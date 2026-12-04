@@ -6,11 +6,14 @@ type LogoProps = {
   variant?: "light" | "dark" | "brand";
 };
 
-/** The horizontal lockup, 38px tall so it clears its 128px minimum width. */
+/**
+ * The wordmark alone, without the symbol: the owner found the dots ugly
+ * (2026-12-04). 24px tall, 131px wide.
+ */
 export default function Logo({ className = "", variant = "light" }: LogoProps) {
   return (
     <span role="img" aria-label="Unicrore" className={`inline-flex ${variant === "light" ? "text-white" : "text-brand-700"} ${className}`}>
-      <Art name="lockup" className="h-[38px]" />
+      <Art name="wordmark" className="h-[24px]" />
     </span>
   );
 }
@@ -20,7 +23,7 @@ export default function Logo({ className = "", variant = "light" }: LogoProps) {
  * retyped. Painted as a CSS mask so one file serves every approved colour:
  * American Purple or white, mark, word and full stop alike.
  */
-const ART = { symbol: 259 / 400, wordmark: 1312 / 240, lockup: 1367 / 400 } as const;
+const ART = { wordmark: 1312 / 240 } as const;
 
 function Art({ name, className = "" }: { name: keyof typeof ART; className?: string }) {
   const mask = `url(/brand/${name}.png) center / contain no-repeat`;
