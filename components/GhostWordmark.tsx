@@ -5,11 +5,11 @@ import { useEffect, useRef } from "react";
 /**
  * Giant footer watermark with a cursor-following "spotlight reveal": the
  * wordmark sits almost invisible and brightens where the pointer moves over the
- * footer. Implemented with a radial gradient clipped to the text (background-clip
- * text) whose centre tracks the mouse via CSS custom properties.
+ * footer. Implemented with a radial gradient masked by the wordmark artwork, its
+ * centre tracking the mouse via CSS custom properties.
  */
 export default function GhostWordmark() {
-  const ref = useRef<HTMLParagraphElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -34,21 +34,20 @@ export default function GhostWordmark() {
     };
   }, []);
 
+  const mask = "url(/brand/wordmark.png) center / contain no-repeat";
+
   return (
-    <p
+    <div
       ref={ref}
       aria-hidden="true"
-      className="pointer-events-none absolute bottom-[-30px] left-1/2 z-0 -translate-x-1/2 select-none whitespace-nowrap font-serif font-bold tracking-[-7px] sm:bottom-[-78px] sm:tracking-[-15px]"
+      className="pointer-events-none absolute bottom-0 left-1/2 z-0 w-[clamp(520px,94vw,1500px)] -translate-x-1/2 select-none"
       style={{
-        fontSize: "clamp(120px, 22vw, 340px)",
-        color: "transparent",
-        WebkitBackgroundClip: "text",
-        backgroundClip: "text",
+        aspectRatio: 1312 / 240,
+        mask,
+        WebkitMask: mask,
         backgroundImage:
           "radial-gradient(circle 440px at var(--mx, -9999px) var(--my, -9999px), rgba(69,31,85,0.32), rgba(69,31,85,0.04) 62%)",
       }}
-    >
-      unicrore.
-    </p>
+    />
   );
 }

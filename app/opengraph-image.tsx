@@ -11,7 +11,7 @@ export const contentType = "image/png";
 
 export default async function Image() {
   const logoData = await readFile(
-    join(process.cwd(), "public", "icon-512.png"),
+    join(process.cwd(), "public", "brand", "lockup-white.png"),
     "base64",
   );
   const logoSrc = `data:image/png;base64,${logoData}`;
@@ -34,9 +34,8 @@ export default async function Image() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={logoSrc}
-          width={110}
+          width={376}
           height={110}
-          style={{ borderRadius: 24 }}
         />
         <div
           style={{
